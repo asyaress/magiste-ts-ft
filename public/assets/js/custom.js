@@ -261,9 +261,12 @@ function timepicker () {
 
 
 //Hide Loading Box (Preloader)
+var preloaderDone = false;
 function handlePreloader() {
+    if (preloaderDone) return;
+    preloaderDone = true;
     if($('.loader-wrap').length){
-        $('.loader-wrap').delay(1000).fadeOut(500);
+        $('.loader-wrap').fadeOut(300);
     }
     TweenMax.to($(".loader-wrap .overlay"), 1.2, {
         force3D: true,
@@ -1194,6 +1197,9 @@ jQuery(window).on('scroll', function(){
 
 
 
+// Sembunyikan preloader segera setelah DOM siap (tidak menunggu semua gambar selesai)
+jQuery(function () { setTimeout(handlePreloader, 150); });
+
 // Instance Of Fuction while Window Load event
 jQuery(window).on('load', function() {
     (function($) {
@@ -1211,3 +1217,25 @@ jQuery(window).on('load', function() {
 
 
 $(window).enllax();
+/* Angka capaian beranda: hitung naik saat terlihat */
+(function () {
+    var els = document.querySelectorAll('[data-countup]');
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            io.unobserve(en.target);
+            var el = en.target, to = parseInt(el.getAttribute('data-countup'), 10) || 0, t0 = null, dur = 1200;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            function step(ts) {
+                if (!t0) t0 = ts;
+                var p = Math.min((ts - t0) / dur, 1);
+                el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+                if (p < 1) requestAnimationFrame(step);
+            }
+            el.textContent = '0';
+            requestAnimationFrame(step);
+        });
+    }, { threshold: 0.4 });
+    els.forEach(function (el) { io.observe(el); });
+})();

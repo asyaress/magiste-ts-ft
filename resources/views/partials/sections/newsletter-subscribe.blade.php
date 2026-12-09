@@ -3,8 +3,8 @@
     <div class="home_map top0">
         <div class="home-map-outer">
             <!--Map Canvas-->
-            <div class="map-canvas" data-zoom="12" data-lat="-37.817085" data-lng="144.955631"
-                data-type="roadmap" data-hue="#ffc400" data-title="Envato"
+            <div class="map-canvas" data-zoom="12" data-lat="-37.817085" data-lng="144.955631" data-type="roadmap"
+                data-hue="#ffc400" data-title="Envato"
                 data-icon-path="{{ asset('assets/images/resources/map-marker.png') }}"
                 data-content="Melbourne VIC 3000, Australia&lt;br&gt;&lt;a href='mailto:info@youremail.com'&gt;info@youremail.com&lt;/a&gt;">
             </div>

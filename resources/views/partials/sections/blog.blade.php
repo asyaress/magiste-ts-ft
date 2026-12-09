@@ -12,37 +12,8 @@
 
         <div class="row text-right-rtl">
             @forelse($section->posts->take(3) as $post)
-                <div class="col-xl-4 col-lg-4">
-                    <div class="single-blog-style1 wow fadeInUp" data-wow-duration="{{ $post->animation_duration_ms }}ms">
-                        <div class="img-holder">
-                            <div class="inner">
-                                <img src="{{ $post->image_url ?? asset('assets/images/blog/blog-v1-1.jpg') }}"
-                                    alt="{{ $post->image_alt ?? $post->title }}">
-                                <div class="overlay-icon">
-                                    <a href="{{ route('blog.show', $post->slug) }}">
-                                        <span class="{{ $post->overlay_icon_class ?: 'flaticon-plus' }}"></span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="text-holder">
-                            <ul class="meta-info">
-                                <li>
-                                    <i class="flaticon-calendar"></i>
-                                    {{ optional($post->published_at)->format('F d, Y') }}
-                                </li>
-                                <li>
-                                    <i class="flaticon-message"></i>{{ sprintf('%02d', $post->comment_count) }}
-                                </li>
-                            </ul>
-                            <h3 class="blog-title">
-                                <a href="{{ route('blog.show', $post->slug) }}">{{ $post->title }}</a>
-                            </h3>
-                            <div class="text">
-                                <p>{{ $post->excerpt }}</p>
-                            </div>
-                        </div>
-                    </div>
+                <div class="col-xl-4 col-lg-4 col-md-6 mb-4 wow fadeInUp" data-wow-duration="{{ $post->animation_duration_ms }}ms">
+                    @include('partials.news-card', ['post' => $post])
                 </div>
             @empty
                 <div class="col-12">

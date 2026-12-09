@@ -2,15 +2,13 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\ResolvesMediaUrl;
+use Illuminate\Support\Str;
 use App\Models\GallerySection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GalleryItem extends Model
 {
-    use ResolvesMediaUrl;
-
     protected $fillable = [
         'gallery_section_id',
         'title',
@@ -35,11 +33,13 @@ class GalleryItem extends Model
 
     public function getImageUrlAttribute(): string
     {
-        return $this->resolveMediaUrl($this->image_path, 'assets/images/placeholder.jpg');
+        $p = $this->image_path;
+        return Str::startsWith($p, ['http://', 'https://', '/']) ? $p : asset($p);
     }
 
     public function getOverlayUrlAttribute(): string
     {
-        return $this->resolveMediaUrl($this->overlay_link_path ?: $this->image_path, 'assets/images/placeholder.jpg');
+        $p = $this->overlay_link_path ?: $this->image_path;
+        return Str::startsWith($p, ['http://', 'https://', '/']) ? $p : asset($p);
     }
 }

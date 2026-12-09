@@ -2,183 +2,117 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
 use App\Models\BlogSection;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
-class BlogPostController extends Controller
+class BlogPostController extends AdminController
 {
+    private const DIR = 'blog/posts';
+
     public function index()
     {
-        $posts = BlogPost::with('section')
-            ->orderByDesc('published_at')
-            ->orderBy('sort_order')
-            ->orderByDesc('id')
-            ->get();
-
+        $posts = BlogPost::with('section')->orderBy('sort_order')->orderByDesc('published_at')->orderByDesc('id')->get();
         $sections = BlogSection::orderBy('sort_order')->get();
 
-        // NOTE: di step berikutnya kamu akan punya views admin; di sini return view admin.index (akan dibuat nanti)
         return view('admin.blog-posts.index', compact('posts', 'sections'));
+    }
+
+    public function create()
+    {
+        return view('admin.blog-posts.form', [
+            'post' => new BlogPost([
+                'is_published' => true,
+                'published_at' => now(),
+                'overlay_icon_class' => 'flaticon-plus',
+                'animation_duration_ms' => 1500,
+                'sort_order' => 0,
+            ]),
+            'sections' => BlogSection::orderBy('sort_order')->get(),
+        ]);
     }
 
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'blog_section_id' => ['required', Rule::exists('blog_sections', 'id')],
-            'title' => ['required', 'string', 'max:255'],
-            'slug' => ['nullable', 'string', 'max:255'],
-            'excerpt' => ['nullable', 'string', 'max:500'],
-            'body' => ['nullable', 'string'],
+        $data = $this->validated($request);
+        $post = new BlogPost();
+        $this->fill($post, $data, $request);
+        $post->save();
 
-            'image' => ['nullable', 'file', 'max:5120', 'mimetypes:image/jpeg,image/png,image/webp,image/svg+xml'],
-            'image_alt' => ['nullable', 'string', 'max:255'],
-            'overlay_icon_class' => ['nullable', 'string', 'max:255'],
-
-            'author_name' => ['nullable', 'string', 'max:255'],
-            'comment_count' => ['nullable', 'integer', 'min:0'],
-            'published_at' => ['nullable', 'date'],
-            'is_published' => ['required', 'boolean'],
-
-            'animation_duration_ms' => ['nullable', 'integer', 'min:0', 'max:60000'],
-            'sort_order' => ['nullable', 'integer', 'min:0'],
-        ]);
-
-        $data['slug'] = filled($data['slug'] ?? null) ? $data['slug'] : Str::slug($data['title']);
-        $data['overlay_icon_class'] = filled($data['overlay_icon_class'] ?? null) ? $data['overlay_icon_class'] : 'flaticon-plus';
-        $data['animation_duration_ms'] = $data['animation_duration_ms'] ?? 1500;
-        $data['sort_order'] = $data['sort_order'] ?? 0;
-
-        if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('blog/posts', 'public');
-            $data['image_path'] = 'storage/' . $path;
-        }
-
-        $post = BlogPost::create([
-            'blog_section_id' => $data['blog_section_id'],
-            'title' => $data['title'],
-            'slug' => $data['slug'],
-            'excerpt' => $data['excerpt'] ?? null,
-            'body' => $data['body'] ?? null,
-            'image_path' => $data['image_path'] ?? null,
-            'image_alt' => $data['image_alt'] ?? null,
-            'overlay_icon_class' => $data['overlay_icon_class'],
-            'author_name' => $data['author_name'] ?? null,
-            'comment_count' => $data['comment_count'] ?? 0,
-            'published_at' => $data['published_at'] ?? null,
-            'is_published' => (bool) $data['is_published'],
-            'animation_duration_ms' => $data['animation_duration_ms'],
-            'sort_order' => $data['sort_order'],
-        ]);
-
-        $this->forgetBlogCache();
-
-        return back()->with('success', 'Post berhasil ditambahkan.');
+        return $this->done($request, 'Berita "' . $post->title . '" berhasil ditambahkan.', $this->afterSave($request, $post));
     }
 
     public function edit(BlogPost $post)
     {
         $sections = BlogSection::orderBy('sort_order')->get();
-        return view('admin.blog-posts.edit', compact('post', 'sections'));
+        return view('admin.blog-posts.form', compact('post', 'sections'));
     }
 
     public function update(Request $request, BlogPost $post)
     {
-        $data = $request->validate([
+        $data = $this->validated($request);
+        $old = $post->image_path;
+        $this->fill($post, $data, $request);
+        $post->save();
+        $this->cleanupFiles([$old]);
+
+        return $this->done($request, 'Berita "' . $post->title . '" berhasil diperbarui.', $this->afterSave($request, $post));
+    }
+
+    public function destroy(Request $request, BlogPost $post)
+    {
+        $file = $post->image_path;
+        $post->delete();
+        $this->cleanupFiles([$file]);
+
+        return $this->done($request, 'Berita berhasil dihapus.');
+    }
+
+    private function validated(Request $request): array
+    {
+        return $request->validate(array_merge([
             'blog_section_id' => ['required', Rule::exists('blog_sections', 'id')],
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255'],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['nullable', 'string'],
-
-            'image' => ['nullable', 'file', 'max:5120', 'mimetypes:image/jpeg,image/png,image/webp,image/svg+xml'],
-            'remove_image' => ['nullable', 'boolean'],
             'image_alt' => ['nullable', 'string', 'max:255'],
             'overlay_icon_class' => ['nullable', 'string', 'max:255'],
-
             'author_name' => ['nullable', 'string', 'max:255'],
             'comment_count' => ['nullable', 'integer', 'min:0'],
             'published_at' => ['nullable', 'date'],
             'is_published' => ['required', 'boolean'],
-
             'animation_duration_ms' => ['nullable', 'integer', 'min:0', 'max:60000'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
-        ]);
-
-        $post->blog_section_id = $data['blog_section_id'];
-        $post->title = $data['title'];
-        $post->slug = filled($data['slug'] ?? null) ? $data['slug'] : Str::slug($data['title']);
-        $post->excerpt = $data['excerpt'] ?? null;
-        $post->body = $data['body'] ?? null;
-
-        if (!empty($data['remove_image'])) {
-            $this->deletePublicPath($post->image_path);
-            $post->image_path = null;
-        }
-        if ($request->hasFile('image')) {
-            $this->deletePublicPath($post->image_path);
-            $path = $request->file('image')->store('blog/posts', 'public');
-            $post->image_path = 'storage/' . $path;
-        }
-
-        $post->image_alt = $data['image_alt'] ?? null;
-        $post->overlay_icon_class = filled($data['overlay_icon_class'] ?? null) ? $data['overlay_icon_class'] : 'flaticon-plus';
-
-        $post->author_name = $data['author_name'] ?? null;
-        $post->comment_count = $data['comment_count'] ?? 0;
-        $post->published_at = $data['published_at'] ?? null;
-        $post->is_published = (bool) $data['is_published'];
-
-        $post->animation_duration_ms = $data['animation_duration_ms'] ?? 1500;
-        $post->sort_order = $data['sort_order'] ?? 0;
-
-        $post->save();
-
-        $this->forgetBlogCache();
-
-        return redirect()->route('admin.blog-posts.index')->with('success', 'Post berhasil diperbarui.');
+        ], $this->imageRules('image')));
     }
 
-    public function destroy(BlogPost $post)
+    private function fill(BlogPost $p, array $data, Request $request): void
     {
-        $this->deletePublicPath($post->image_path);
-        $post->delete();
-
-        $this->forgetBlogCache();
-
-        return back()->with('success', 'Post berhasil dihapus.');
+        $p->blog_section_id = $data['blog_section_id'];
+        $p->title = $data['title'];
+        $p->slug = $this->slugFrom($data['slug'] ?? null, $data['title']);
+        $p->excerpt = $data['excerpt'] ?? null;
+        $p->body = \App\Support\HtmlSanitizer::clean($data['body'] ?? null);
+        $p->image_alt = $data['image_alt'] ?: $data['title'];
+        $p->overlay_icon_class = $data['overlay_icon_class'] ?: 'flaticon-plus';
+        $p->author_name = $data['author_name'] ?? null;
+        $p->comment_count = $data['comment_count'] ?? 0;
+        $p->is_published = (bool) $data['is_published'];
+        // Post yang tayang wajib punya tanggal agar muncul di halaman depan.
+        $p->published_at = $data['published_at'] ?? ($p->is_published ? now() : null);
+        $p->animation_duration_ms = $data['animation_duration_ms'] ?? 1500;
+        $p->sort_order = $data['sort_order'] ?? 0;
+        $p->image_path = $this->resolveImage($request, 'image', self::DIR, $p->image_path);
     }
 
-    public function uploadEditorImage(Request $request)
+    private function afterSave(Request $request, BlogPost $p): string
     {
-        $data = $request->validate([
-            'image' => ['required', 'file', 'max:5120', 'mimetypes:image/jpeg,image/png,image/webp,image/svg+xml'],
-        ]);
-
-        $path = $request->file('image')->store('blog/editor', 'public');
-
-        return response()->json([
-            'url' => asset('storage/' . $path),
-        ]);
-    }
-
-    private function deletePublicPath(?string $publicPath): void
-    {
-        if (!$publicPath)
-            return;
-        if (Str::startsWith($publicPath, 'storage/')) {
-            $rel = Str::after($publicPath, 'storage/');
-            Storage::disk('public')->delete($rel);
-        }
-    }
-
-    private function forgetBlogCache(): void
-    {
-        Cache::forget('homepage:blog-section');
+        return match ($request->input('_after')) {
+            'new' => route('admin.blog-posts.create'),
+            'stay' => route('admin.blog-posts.edit', $p),
+            default => route('admin.blog-posts.index'),
+        };
     }
 }

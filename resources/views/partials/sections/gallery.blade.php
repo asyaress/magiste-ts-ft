@@ -15,9 +15,9 @@
                 <div class="{{ $item->col_classes }}">
                     <div class="single-gallery-item">
                         <div class="img-holder">
-                            <img src="{{ $item->image_url }}" alt="{{ $item->image_alt ?? $item->title }}">
+                            <img loading="lazy" decoding="async" src="{{ $item->image_url }}" alt="{{ $item->image_alt ?? $item->title }}">
                             <div class="overlay-button">
-                                <a href="{{ $item->image_url }}">
+                                <a href="{{ $item->overlay_url }}" class="lightbox-image" data-fancybox="galeri" data-caption="{{ $item->title }}">
                                     <span class="{{ $item->icon_class }} {{ $item->icon_color_class }}"></span>
                                 </a>
                             </div>
@@ -26,7 +26,7 @@
                             @if($item->category_label)
                                 <p>{{ $item->category_label }}</p>
                             @endif
-                            <h3><a href="#">{{ $item->title }}</a></h3>
+                            <h3>{{ $item->title }}</h3>
                         </div>
                     </div>
                 </div>
@@ -37,7 +37,7 @@
             @endforelse
         </div>
 
-        @if($section->button_text && $section->button_url)
+        @if(empty($listing) && $section->button_text && $section->button_url)
             <div class="row">
                 <div class="col-xl-12">
                     <div class="gallery_viewmore_button text-center">

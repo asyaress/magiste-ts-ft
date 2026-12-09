@@ -20,7 +20,7 @@
                                 <span class="{{ $topic->icon_class }}"></span>
                             </div>
                             <div class="inner">
-                                <img src="{{ $topic->image_url }}" alt="{{ $topic->image_alt ?? $topic->title }}">
+                                <img loading="lazy" decoding="async" src="{{ $topic->image_url }}" alt="{{ $topic->image_alt ?? $topic->title }}">
                                 <div class="zoom-button">
                                     <a class="lightbox-image" data-fancybox="gallery"
                                         href="{{ $topic->gallery_image_url }}">
@@ -30,7 +30,7 @@
                             </div>
                         </div>
                         <div class="title-holder">
-                            <h4><a href="#">{{ $topic->title }}</a></h4>
+                            <h4>{{ $topic->title }}</h4>
                             @if($topic->description)
                                 <p>{{ $topic->description }}</p>
                             @endif
@@ -44,7 +44,7 @@
             @endforelse
         </div>
 
-        @if($section->button_url && $section->button_text)
+        @if(empty($listing) && $section->button_url && $section->button_text)
             <div class="row">
                 <div class="col-xl-12">
                     <div class="project-style3_viewmore_button text-center">

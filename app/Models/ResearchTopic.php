@@ -2,14 +2,12 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class ResearchTopic extends Model
 {
-    use ResolvesMediaUrl;
-
     protected $fillable = [
         'research_section_id',
         'title',
@@ -34,11 +32,13 @@ class ResearchTopic extends Model
 
     public function getImageUrlAttribute(): string
     {
-        return $this->resolveMediaUrl($this->image_path, 'assets/images/placeholder.jpg');
+        $path = $this->image_path ?: 'assets/images/placeholder.jpg';
+        return Str::startsWith($path, ['http://', 'https://', '/']) ? $path : asset($path);
     }
 
     public function getGalleryImageUrlAttribute(): string
     {
-        return $this->resolveMediaUrl($this->gallery_image_path ?: $this->image_path, 'assets/images/placeholder.jpg');
+        $path = $this->gallery_image_path ?: $this->image_path ?: 'assets/images/placeholder.jpg';
+        return Str::startsWith($path, ['http://', 'https://', '/']) ? $path : asset($path);
     }
 }

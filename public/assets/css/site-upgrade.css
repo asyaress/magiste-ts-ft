@@ -1,0 +1,100 @@
+/* =====================================================================
+   Upgrade tampilan S2 Teknik Sipil UNMUL (dimuat setelah CSS template)
+   ===================================================================== */
+:root { --brand: #ff6b00; --brand-2: #ff8534; --ink: #0f172a; --ink-2: #334155; --muted: #64748b; }
+
+/* ---------- Slider beranda: foto lebih hidup, teks putih kontras ---------- */
+.main-slider.style4 .slide { padding: 170px 0 200px; }
+.main-slider.style4 .slide .image-layer:before {
+    background: linear-gradient(100deg, rgba(10, 15, 26, .88) 0%, rgba(10, 15, 26, .62) 45%, rgba(10, 15, 26, .18) 100%);
+    opacity: 1;
+}
+.main-slider.style4 .content { max-width: 760px; }
+.main-slider.style4 .slide .sub-title h4 { color: #ffb27a; letter-spacing: .3em; }
+.main-slider.style4 .content .big-title h2 { color: #fff; font-weight: 700; font-size: 56px; line-height: 1.15em; text-transform: none; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+.main-slider.style4 .content h3 { color: rgba(255,255,255,.88); font-size: 18px; line-height: 1.65em; font-weight: 400; max-width: 640px; margin-top: 18px; }
+.main-slider.style4 .content .btns-box { padding-top: 38px; gap: 14px; flex-wrap: wrap; }
+.main-slider.style4 .content .btns-box .btn-one:not(.style2) { background: transparent; border: 2px solid rgba(255,255,255,.75); color: #fff; }
+.main-slider.style4 .content .btns-box .btn-one:not(.style2):hover { background: #fff; color: var(--ink); }
+@media (max-width: 991px) {
+    .main-slider.style4 .slide { padding: 120px 0 150px; }
+    .main-slider.style4 .content .big-title h2 { font-size: 40px; }
+}
+@media (max-width: 575px) {
+    .main-slider.style4 .slide { padding: 90px 0 130px; }
+    .main-slider.style4 .content .big-title h2 { font-size: 30px; }
+    .main-slider.style4 .content h3 { font-size: 15px; }
+}
+
+/* ---------- Strip info di bawah slider ---------- */
+.info-strip { position: relative; z-index: 20; margin-top: -70px; padding-bottom: 10px; }
+.info-strip__grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); background: #fff; border-radius: 16px; box-shadow: 0 18px 50px rgba(15, 23, 42, .12); overflow: hidden; }
+.info-strip__item { display: flex; align-items: center; gap: 14px; padding: 24px 22px; color: inherit; transition: background .2s; }
+.info-strip__item + .info-strip__item { border-left: 1px solid #f1f5f9; }
+a.info-strip__item:hover { background: #fff7f0; color: inherit; }
+.info-strip__icon { flex: 0 0 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; font-size: 20px; box-shadow: 0 6px 16px rgba(255, 107, 0, .25); }
+.info-strip__text b { display: block; font-size: 19px; color: var(--ink); line-height: 1.2; }
+.info-strip__text small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 3px; }
+@media (max-width: 991px) {
+    .info-strip { margin-top: -50px; }
+    .info-strip__grid { grid-template-columns: repeat(2, 1fr); }
+    .info-strip__item:nth-child(3) { border-left: 0; }
+    .info-strip__item:nth-child(n+3) { border-top: 1px solid #f1f5f9; }
+}
+@media (max-width: 575px) {
+    .info-strip__item { padding: 16px 14px; gap: 10px; flex-direction: column; align-items: flex-start; }
+    .info-strip__icon { flex-basis: 40px; width: 40px; height: 40px; font-size: 17px; }
+    .info-strip__text b { font-size: 16px; }
+}
+
+/* ---------- Capaian Tri Dharma ---------- */
+.capaian-area { padding: 100px 0; background: linear-gradient(180deg, #fff7f0 0%, #fff 100%); }
+.capaian-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 10px; }
+.capaian-grid[data-n="5"] { grid-template-columns: repeat(5, 1fr); }
+.capaian-grid[data-n="4"] { grid-template-columns: repeat(4, 1fr); }
+.capaian-grid[data-n="3"] { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1199px) { .capaian-grid, .capaian-grid[data-n] { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 575px) { .capaian-grid, .capaian-grid[data-n] { grid-template-columns: repeat(2, 1fr); gap: 12px; } .capaian-tile { padding: 20px 12px; } .capaian-tile b { font-size: 30px; } }
+.capaian-tile { background: #fff; border: 1px solid #f1e6dc; border-radius: 16px; padding: 26px 18px; text-align: center; color: inherit; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.capaian-tile:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(255, 107, 0, .14); border-color: #ffd2b0; color: inherit; }
+.capaian-ic { width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: #fff1e6; color: var(--brand); font-size: 22px; }
+.capaian-tile b { display: block; font-size: 38px; line-height: 1; color: var(--ink); font-weight: 800; }
+.capaian-tile span:last-child { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
+
+/* ---------- Ajakan mendaftar ---------- */
+.cta-daftar { padding: 0 0 90px; }
+.cta-daftar__box { display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding: 48px 52px; border-radius: 22px; color: #fff;
+    background: radial-gradient(600px 300px at 100% 0%, rgba(255,255,255,.18), transparent 60%), linear-gradient(120deg, #ff6b00 0%, #ff8534 55%, #ffa15c 100%);
+    box-shadow: 0 24px 60px rgba(255, 107, 0, .28); }
+.cta-daftar__text { flex: 1 1 420px; }
+.cta-daftar__text h2 { color: #fff; font-size: 32px; line-height: 1.3; margin: 0 0 10px; }
+.cta-daftar__text p { color: rgba(255,255,255,.92); margin: 0; font-size: 16px; line-height: 1.6; }
+.cta-daftar__btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; transition: transform .15s, background .2s, color .2s; }
+.cta-btn:hover { transform: translateY(-2px); }
+.cta-btn--light { background: #fff; color: #c2410c; }
+.cta-btn--light:hover { color: #9a3412; }
+.cta-btn--ghost { border: 2px solid rgba(255,255,255,.8); color: #fff; }
+.cta-btn--ghost:hover { background: rgba(255,255,255,.15); color: #fff; }
+@media (max-width: 767px) {
+    .cta-daftar__box { padding: 32px 24px; }
+    .cta-daftar__text h2 { font-size: 24px; }
+    .cta-btn { width: 100%; justify-content: center; }
+}
+
+/* ---------- Tombol WhatsApp melayang ---------- */
+.wa-float { position: fixed; left: 22px; bottom: 22px; z-index: 999; display: inline-flex; align-items: center; gap: 10px; background: #25d366; color: #fff; border-radius: 999px; padding: 12px 18px 12px 14px; font-weight: 700; box-shadow: 0 10px 26px rgba(37, 211, 102, .4); transition: transform .2s; }
+.wa-float i { font-size: 26px; line-height: 1; }
+.wa-float:hover { color: #fff; transform: translateY(-3px); }
+@media (max-width: 575px) { .wa-float span { display: none; } .wa-float { padding: 13px; } }
+
+/* ---------- Kartu dosen: tautan profil selalu terlihat ---------- */
+.dosen-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dosen-links a { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #fff1e6; color: #c2410c; }
+.dosen-links a:hover { background: var(--brand); color: #fff; }
+
+/* ---------- Umum ---------- */
+.sec-title .sub-title p { max-width: 720px; margin: 0 auto; }
+.btn-one, .cta-btn, .pub-btn { cursor: pointer; }
+:focus-visible { outline: 3px solid rgba(255, 107, 0, .45); outline-offset: 2px; }
+.footer-logo img { max-width: 140px; height: auto; border-radius: 10px; }

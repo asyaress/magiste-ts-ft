@@ -61,7 +61,8 @@
                         <div class="card-header bg-white border-bottom-0 pt-4 px-4">
                             <div class="d-flex align-items-center">
                                 {{-- Ikon Buku (Book) dengan warna berbeda (misal: Oranye/Warning) --}}
-                                <div class="icon-box mr-3 bg-warning text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                <div class="icon-box mr-3 bg-warning text-white rounded-circle d-flex align-items-center justify-content-center"
+                                    style="width: 40px; height: 40px;">
                                     <i class="fa fa-book"></i>
                                 </div>
                                 <div>
@@ -72,9 +73,9 @@
                         </div>
                         <div class="card-body p-0">
                             {{-- Wrapper Responsif --}}
-                            <div class="embed-responsive-wrapper" style="position: relative; width: 100%; height: 800px; overflow: hidden;">
-                                <iframe src="{{ $linkBuku }}"
-                                    style="width: 100%; height: 100%; border: none;">
+                            <div class="embed-responsive-wrapper"
+                                style="position: relative; width: 100%; height: 800px; overflow: hidden;">
+                                <iframe src="{{ $linkBuku }}" style="width: 100%; height: 100%; border: none;">
                                 </iframe>
                             </div>
                         </div>

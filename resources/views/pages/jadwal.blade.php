@@ -49,7 +49,7 @@
 
                     <div class="text-center">
                         {{-- Ganti path gambar di bawah dengan tabel jadwal perkuliahan per semester --}}
-                        <img src="{{ asset('assets/images/akademik/jadwal-kuliah-s2-ts.png') }}"
+                        <img loading="lazy" decoding="async" src="{{ asset('assets/images/akademik/jadwal-kuliah-s2-ts.png') }}"
                             alt="Jadwal Perkuliahan Program Studi Magister (S2) Teknik Sipil Universitas Mulawarman"
                             class="img-fluid">
                     </div>

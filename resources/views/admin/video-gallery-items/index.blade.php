@@ -1,122 +1,50 @@
-@extends('layout/main')
+@extends('layouts.admin')
+@section('title', 'Video')
+
+@php
+    $ytId = function ($url) {
+        preg_match('~(?:youtu\.be/|v=|embed/|shorts/)([A-Za-z0-9_-]{11})~', (string) $url, $m);
+        return $m[1] ?? null;
+    };
+@endphp
 
 @section('content')
-    <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-
-                {{-- Flash messages --}}
-                @if(session('success'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        {{ session('success') }}
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                    </div>
-                @endif
-
-                @if ($errors->any())
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <ul class="mb-0">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                    </div>
-                @endif
-
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h1 class="m-0">Data Video Gallery</h1>
-                    <button class="btn btn-primary" data-toggle="modal" data-target="#modalTambahVideo">
-                        + Tambah Video
-                    </button>
-                </div>
-
-                @include('admin.video-gallery-items._table', ['items' => $items])
-            </div>
+    <div class="page-head">
+        <div>
+            <h1>Galeri Video</h1>
+            <p>Video YouTube/Vimeo yang diputar di bagian Video halaman depan.</p>
+        </div>
+        <div class="actions">
+            <a href="{{ route('admin.video-items.create') }}" class="btn btn-brand"><i class="fas fa-plus mr-1"></i> Tambah video</a>
         </div>
     </div>
 
-    {{-- MODAL TAMBAH VIDEO --}}
-    <div class="modal fade" id="modalTambahVideo" tabindex="-1" role="dialog" aria-labelledby="modalTambahVideoLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <form action="{{ route('admin.video-items.store') }}" method="POST" class="modal-content">
-                @csrf
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalTambahVideoLabel">Tambah Video</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-
-                <div class="modal-body">
-                    <div class="row">
-                        {{-- Kolom kiri --}}
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Section</label>
-                                <select name="video_gallery_section_id" class="form-control" required>
-                                    <option value="" disabled selected>Pilih Section</option>
-                                    @foreach($sections as $sec)
-                                        <option value="{{ $sec->id }}" {{ old('video_gallery_section_id') == $sec->id ? 'selected' : '' }}>
-                                            {{ $sec->title }} ({{ $sec->slug }})
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Judul Video</label>
-                                <input type="text" name="title" class="form-control" placeholder="Mis. Company Video"
-                                    value="{{ old('title') }}" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label>URL Video</label>
-                                <input type="url" name="video_url" class="form-control"
-                                    placeholder="https://www.youtube.com/watch?v=..." value="{{ old('video_url') }}"
-                                    required>
-                                <small class="text-muted">Dukungan: YouTube/Vimeo/MP4 (tergantung plugin popup yang kamu
-                                    pakai)</small>
-                            </div>
-                        </div>
-
-                        {{-- Kolom kanan --}}
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Urutan Tampil</label>
-                                <input type="number" name="sort_order" class="form-control"
-                                    value="{{ old('sort_order', 0) }}" min="0" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Status</label>
-                                <select name="is_active" class="form-control" required>
-                                    <option value="1" {{ old('is_active', '1') == '1' ? 'selected' : '' }}>Aktif</option>
-                                    <option value="0" {{ old('is_active') == '0' ? 'selected' : '' }}>Nonaktif</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-footer">
-                    <button class="btn btn-primary" type="submit">Simpan</button>
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Tutup</button>
-                </div>
-            </form>
+    <div class="cardx" data-table>
+        @include('admin.partials.table-toolbar', ['placeholder' => 'Cari judul video…', 'sections' => $sections, 'reorder' => true])
+        <div class="table-responsive">
+            <table class="tbl">
+                <thead><tr><th style="width:40px"></th><th style="width:40px">#</th><th>Pratinjau</th><th>Video</th><th>Status</th><th></th></tr></thead>
+                <tbody data-reorder-url="{{ route('admin.content.reorder', 'video') }}">
+                    @foreach($items as $i => $v)
+                        @php $yt = $ytId($v->video_url); @endphp
+                        <tr data-row data-id="{{ $v->id }}" data-section="{{ $v->video_gallery_section_id }}" data-status="{{ $v->is_active ? 1 : 0 }}" data-text="{{ $v->title }} {{ $v->video_url }}">
+                            <td><span class="drag-handle" title="Seret untuk mengurutkan"><i class="fas fa-grip-vertical"></i></span></td>
+                            <td class="text-muted" data-order>{{ $i + 1 }}</td>
+                            <td>@if($yt)<img class="thumb" src="https://i.ytimg.com/vi/{{ $yt }}/mqdefault.jpg" alt="" loading="lazy">@else<span class="thumb empty"><i class="fas fa-play"></i></span>@endif</td>
+                            <td>
+                                <div class="title">{{ $v->title }}</div>
+                                <a class="sub" href="{{ $v->video_url }}" target="_blank" rel="noopener">{{ \Illuminate\Support\Str::limit($v->video_url, 60) }} <i class="fas fa-external-link-alt" style="font-size:10px"></i></a>
+                            </td>
+                            <td>@include('admin.partials.toggle', ['module' => 'video', 'id' => $v->id, 'active' => $v->is_active])</td>
+                            @include('admin.partials.row-actions', ['edit' => route('admin.video-items.edit', $v), 'destroy' => route('admin.video-items.destroy', $v), 'label' => $v->title])
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            @if($items->isEmpty())
+                <div class="empty-state"><i class="fas fa-play-circle"></i><b>Belum ada video</b><a href="{{ route('admin.video-items.create') }}">Tambah video</a></div>
+            @endif
+            <div class="empty-state" data-no-result style="display:none"><i class="fas fa-search"></i><b>Tidak ditemukan</b></div>
         </div>
     </div>
 @endsection
-
-@push('scripts')
-    <script>
-        // Auto close alert
-        setTimeout(function () { $(".alert").fadeOut("slow"); }, 3000);
-
-        // Auto-buka modal saat ada error validasi
-        @if ($errors->any())
-            $('#modalTambahVideo').modal('show');
-        @endif
-    </script>
-@endpush

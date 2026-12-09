@@ -4,14 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\Concerns\ResolvesMediaUrl;
+use Illuminate\Support\Str;
 use App\Models\BlogSection;
 
 
 class BlogPost extends Model
 {
-    use ResolvesMediaUrl;
-
     protected $fillable = [
         'blog_section_id',
         'title',
@@ -43,7 +41,10 @@ class BlogPost extends Model
 
     public function getImageUrlAttribute(): ?string
     {
-        return $this->resolveMediaUrl($this->image_path);
+        if (!$this->image_path)
+            return null;
+        $p = $this->image_path;
+        return Str::startsWith($p, ['http://', 'https://', '/']) ? $p : asset($p);
     }
 
     public function scopePublished($q)

@@ -38,7 +38,7 @@ class BlogSectionController extends Controller
             'sort_order' => $data['sort_order'] ?? 0,
         ]);
 
-        Cache::forget('homepage:blog-section');
+        Cache::forget("blog:section:{$section->slug}");
 
         return back()->with('success', 'Section berhasil dibuat.');
     }
@@ -55,6 +55,8 @@ class BlogSectionController extends Controller
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
+        $oldSlug = $section->slug;
+
         $section->slug = $data['slug'];
         $section->subtitle = $data['subtitle'] ?? null;
         $section->title = $data['title'];
@@ -64,15 +66,17 @@ class BlogSectionController extends Controller
         $section->sort_order = $data['sort_order'] ?? 0;
         $section->save();
 
-        Cache::forget('homepage:blog-section');
+        Cache::forget("blog:section:{$oldSlug}");
+        Cache::forget("blog:section:{$section->slug}");
 
         return back()->with('success', 'Section berhasil diperbarui.');
     }
 
     public function destroy(BlogSection $section)
     {
+        $slug = $section->slug;
         $section->delete();
-        Cache::forget('homepage:blog-section');
+        Cache::forget("blog:section:{$slug}");
         return back()->with('success', 'Section berhasil dihapus.');
     }
 }

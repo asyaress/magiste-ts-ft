@@ -102,7 +102,7 @@
                     <div class="outer-box clearfix">
                         <div class="header-left clearfix pull-left">
                             <div class="logo">
-                                <a href="index.html"><img src="{{asset('assets/images/resources/logo.png')}}"
+                                <a href="index.html"><img src="{{asset('assets/images/logots.jpg')}}"
                                         alt="Awesome Logo" title=""></a>
                             </div>
                         </div>

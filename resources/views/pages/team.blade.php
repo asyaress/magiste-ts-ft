@@ -48,15 +48,20 @@
                         <div class="single-team-item">
                             <div class="img-holder">
                                 <div class="inner">
-                                    <img src="{{ $t->photo_url ?? asset('assets/images/team/team-v1-4.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ $t->photo_url ?? asset('assets/images/team/team-v1-4.jpg') }}"
                                         alt="{{ $t->photo_alt ?? $t->name }}">
                                 </div>
-                                ...
                             </div>
                             <div class="title-holder">
-                                <h3><a href="{{ $t->profile_url ?? '#' }}">{{ $t->name }}</a></h3>
+                                <h3>@if($t->profile_url)<a href="{{ $t->profile_url }}" target="_blank" rel="noopener">{{ $t->name }}</a>@else{{ $t->name }}@endif</h3>
                                 @if($t->tagline)
                                     <p>{{ $t->tagline }}</p>
+                                @endif
+                                @if($t->profile_url || $t->scholar_url)
+                                    <div class="dosen-links">
+                                        @if($t->profile_url)<a href="{{ $t->profile_url }}" target="_blank" rel="noopener">{{ str_contains($t->profile_url, 'sinta') ? 'SINTA' : 'Profil' }}</a>@endif
+                                        @if($t->scholar_url)<a href="{{ $t->scholar_url }}" target="_blank" rel="noopener">Google Scholar</a>@endif
+                                    </div>
                                 @endif
                             </div>
                         </div>
@@ -77,66 +82,66 @@
                 <ul class="partner-box bg-gray partner-carousel owl-carousel owl-theme">
                     <li class="single-partner-logo-box">
                         <a href="#">
-                            <img src="{{ asset('assets/images/brand/brand-logo-1.png') }}" alt="Mitra 1">
+                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-1.png') }}" alt="Mitra 1">
                         </a>
                         <div class="overlay">
                             <a href="#">
-                                <img src="{{ asset('assets/images/brand/brand-logo-1-overlay.png') }}" alt="Mitra 1">
+                                <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-1-overlay.png') }}" alt="Mitra 1">
                             </a>
                         </div>
                     </li>
 
                     <li class="single-partner-logo-box">
                         <a href="#">
-                            <img src="{{ asset('assets/images/brand/brand-logo-2.png') }}" alt="Mitra 2">
+                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-2.png') }}" alt="Mitra 2">
                         </a>
                         <div class="overlay">
                             <a href="#">
-                                <img src="{{ asset('assets/images/brand/brand-logo-2-overlay.png') }}" alt="Mitra 2">
+                                <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-2-overlay.png') }}" alt="Mitra 2">
                             </a>
                         </div>
                     </li>
 
                     <li class="single-partner-logo-box">
                         <a href="#">
-                            <img src="{{ asset('assets/images/brand/brand-logo-3.png') }}" alt="Mitra 3">
+                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-3.png') }}" alt="Mitra 3">
                         </a>
                         <div class="overlay">
                             <a href="#">
-                                <img src="{{ asset('assets/images/brand/brand-logo-3-overlay.png') }}" alt="Mitra 3">
+                                <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-3-overlay.png') }}" alt="Mitra 3">
                             </a>
                         </div>
                     </li>
 
                     <li class="single-partner-logo-box">
                         <a href="#">
-                            <img src="{{ asset('assets/images/brand/brand-logo-4.png') }}" alt="Mitra 4">
+                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-4.png') }}" alt="Mitra 4">
                         </a>
                         <div class="overlay">
                             <a href="#">
-                                <img src="{{ asset('assets/images/brand/brand-logo-4-overlay.png') }}" alt="Mitra 4">
+                                <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-4-overlay.png') }}" alt="Mitra 4">
                             </a>
                         </div>
                     </li>
 
                     <li class="single-partner-logo-box">
                         <a href="#">
-                            <img src="{{ asset('assets/images/brand/brand-logo-5.png') }}" alt="Mitra 5">
+                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-5.png') }}" alt="Mitra 5">
                         </a>
                         <div class="overlay">
                             <a href="#">
-                                <img src="{{ asset('assets/images/brand/brand-logo-5-overlay.png') }}" alt="Mitra 5">
+                                <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-5-overlay.png') }}" alt="Mitra 5">
                             </a>
                         </div>
                     </li>
 
                     <li class="single-partner-logo-box">
                         <a href="#">
-                            <img src="{{ asset('assets/images/brand/brand-logo-6.png') }}" alt="Mitra 6">
+                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-6.png') }}" alt="Mitra 6">
                         </a>
                         <div class="overlay">
                             <a href="#">
-                                <img src="{{ asset('assets/images/brand/brand-logo-6-overlay.png') }}" alt="Mitra 6">
+                                <img loading="lazy" decoding="async" src="{{ asset('assets/images/brand/brand-logo-6-overlay.png') }}" alt="Mitra 6">
                             </a>
                         </div>
                     </li>

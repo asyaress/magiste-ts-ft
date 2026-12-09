@@ -1,39 +1,21 @@
-﻿@extends('layout/main')
+@extends('layouts.admin')
 
+@section('title', 'Section Berita')
 @section('content')
-    <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
+    <div class="page-head">
+        <div>
+            <h1>Section Berita</h1>
+            <p>Judul, subjudul, dan tombol "lihat semua" pada blok Berita di halaman depan.</p>
+        </div>
+        <div class="actions">
+            <button class="btn btn-brand" data-toggle="modal" data-target="#modalTambahSection"><i class="fas fa-plus mr-1"></i> Tambah section</button>
+        </div>
+    </div>
 
-                @if(session('success'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        {{ session('success') }}
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                    </div>
-                @endif
-
-                @if ($errors->any())
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <ul class="mb-0">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                    </div>
-                @endif
-
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h1 class="m-0">Blog Sections</h1>
-                    <button class="btn btn-primary" data-toggle="modal" data-target="#modalTambahSection">
-                        + Tambah Section
-                    </button>
-                </div>
-
-                <div class="card">
+                <div class="cardx">
                     <div class="card-body p-0">
                         <div class="table-responsive">
-                            <table class="table table-striped mb-0">
+                            <table class="tbl">
                                 <thead class="thead-light">
                                     <tr>
                                         <th style="width:60px;">#</th>
@@ -71,18 +53,17 @@
                                                 @endif
                                             </td>
                                             <td>
-                                                <button class="btn btn-sm btn-warning" data-toggle="modal"
+                                                <button class="btn btn-soft btn-sm" data-toggle="modal"
                                                     data-target="#modalEditSection{{ $sec->id }}">Edit</button>
                                                 <form action="{{ route('admin.blog-sections.destroy', $sec) }}" method="POST"
                                                     class="d-inline" onsubmit="return confirm('Hapus section ini?')">
                                                     @csrf @method('DELETE')
-                                                    <button class="btn btn-sm btn-danger">Hapus</button>
+                                                    <button class="btn btn-danger-soft btn-sm">Hapus</button>
                                                 </form>
                                             </td>
                                         </tr>
 
                                         {{-- Modal Edit --}}
-                                        @push('modals')
                                         <div class="modal fade" id="modalEditSection{{ $sec->id }}" tabindex="-1" role="dialog"
                                             aria-hidden="true">
                                             <div class="modal-dialog" role="document">
@@ -122,7 +103,7 @@
                                                         </div>
                                                         <div class="form-row">
                                                             <div class="form-group col-md-6">
-                                                                <label>Urutan Tampil</label>
+                                                                <label>Sort Order</label>
                                                                 <input type="number" name="sort_order" class="form-control"
                                                                     min="0" value="{{ old('sort_order', $sec->sort_order) }}">
                                                             </div>
@@ -136,14 +117,13 @@
                                                         </div>
                                                     </div>
                                                     <div class="modal-footer">
-                                                        <button class="btn btn-primary" type="submit">Simpan</button>
-                                                        <button class="btn btn-secondary" type="button"
+                                                        <button class="btn btn-brand" type="submit">Simpan</button>
+                                                        <button class="btn btn-soft" type="button"
                                                             data-dismiss="modal">Tutup</button>
                                                     </div>
                                                 </form>
                                             </div>
                                         </div>
-                                        @endpush
                                     @empty
                                         <tr>
                                             <td colspan="7" class="text-center text-muted">Belum ada section.</td>
@@ -154,10 +134,6 @@
                         </div>
                     </div>
                 </div>
-
-            </div>
-        </div>
-    </div>
 
     {{-- Modal Tambah Section --}}
     <div class="modal fade" id="modalTambahSection" tabindex="-1" role="dialog" aria-hidden="true">
@@ -172,15 +148,15 @@
                     <div class="form-group"><label>Slug</label><input type="text" name="slug" class="form-control" required
                             placeholder="blog-latest"></div>
                     <div class="form-group"><label>Title</label><input type="text" name="title" class="form-control"
-                            required value="Berita Terbaru"></div>
+                            required value="Letest News"></div>
                     <div class="form-group"><label>Subtitle</label><input type="text" name="subtitle" class="form-control"
-                            value="Informasi terbaru seputar kegiatan akademik, riset, dan prestasi Magister Teknik Sipil FT Unmul."></div>
+                            value="The standard chunk of used since the is reproduced below for those."></div>
                     <div class="form-group"><label>Button Text</label><input type="text" name="button_text"
-                            class="form-control" value="Lihat Semua Berita"></div>
+                            class="form-control" value="View All Blog"></div>
                     <div class="form-group"><label>Button URL</label><input type="url" name="button_url"
                             class="form-control" placeholder="https://... atau /blog"></div>
                     <div class="form-row">
-                        <div class="form-group col-md-6"><label>Urutan Tampil</label><input type="number" name="sort_order"
+                        <div class="form-group col-md-6"><label>Sort Order</label><input type="number" name="sort_order"
                                 class="form-control" min="0" value="0"></div>
                         <div class="form-group col-md-6">
                             <label>Status</label>
@@ -192,8 +168,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button class="btn btn-primary" type="submit">Simpan</button>
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Tutup</button>
+                    <button class="btn btn-brand" type="submit">Simpan</button>
+                    <button class="btn btn-soft" type="button" data-dismiss="modal">Tutup</button>
                 </div>
             </form>
         </div>
@@ -202,7 +178,6 @@
 
 @push('scripts')
     <script>
-        setTimeout(function () { $(".alert").fadeOut("slow"); }, 3000);
         @if ($errors->any())
             $('#modalTambahSection').modal('show');
         @endif

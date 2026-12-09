@@ -40,7 +40,7 @@
                 <div class="col-xl-10 col-lg-10">
                     <div class="text-center">
                         {{-- Ganti path gambar di bawah dengan file struktur organisasi kamu --}}
-                        <img src="{{ asset('assets/images/struktur-organisasi/struktur-organisasi-s2-ts.png') }}"
+                        <img loading="lazy" decoding="async" src="{{ asset('assets/images/struktur-organisasi/struktur-organisasi-s2-ts.png') }}"
                             alt="Struktur Organisasi Program Studi Magister (S2) Teknik Sipil Universitas Mulawarman"
                             class="img-fluid">
                     </div>

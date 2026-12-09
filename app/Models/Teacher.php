@@ -2,15 +2,13 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\ResolvesMediaUrl;
+use Illuminate\Support\Str;
 use App\Models\TeacherSection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Teacher extends Model
 {
-    use ResolvesMediaUrl;
-
     protected $fillable = [
         'teacher_section_id',
         'name',
@@ -39,6 +37,9 @@ class Teacher extends Model
 
     public function getPhotoUrlAttribute(): ?string
     {
-        return $this->resolveMediaUrl($this->photo_path);
+        if (!$this->photo_path)
+            return null;
+        $p = $this->photo_path;
+        return Str::startsWith($p, ['http://', 'https://', '/']) ? $p : asset($p);
     }
 }

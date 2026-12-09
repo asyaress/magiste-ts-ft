@@ -1,247 +1,77 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login · Admin Panel</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Masuk · Admin MTS UNMUL</title>
+    <link rel="icon" href="{{ asset('assets/images/favicon.svg') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('lte/plugins/fontawesome-free/css/all.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin-assets/admin.css') }}?v={{ filemtime(public_path('admin-assets/admin.css')) }}">
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #f1f5f9;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
-
-        .login-wrapper {
-            width: 100%;
-            max-width: 400px;
-        }
-
-        .login-brand {
-            text-align: center;
-            margin-bottom: 28px;
-        }
-
-        .login-brand-icon {
-            width: 52px;
-            height: 52px;
-            background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
-            border-radius: 14px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 14px;
-            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28);
-        }
-
-        .login-brand-icon i { font-size: 22px; color: #fff; }
-
-        .login-brand h1 {
-            font-size: 18px;
-            font-weight: 700;
-            color: #0f172a;
-            letter-spacing: -0.3px;
-        }
-
-        .login-brand p {
-            font-size: 13px;
-            color: #64748b;
-            margin-top: 3px;
-        }
-
-        .login-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 16px;
-            padding: 32px;
-            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05);
-        }
-
-        .login-card h2 {
-            font-size: 16px;
-            font-weight: 600;
-            color: #1e293b;
-            margin-bottom: 22px;
-        }
-
-        .form-group { margin-bottom: 14px; }
-
-        .form-label {
-            display: block;
-            font-size: 13px;
-            font-weight: 500;
-            color: #374151;
-            margin-bottom: 6px;
-        }
-
-        .input-wrap { position: relative; }
-
-        .input-icon {
-            position: absolute;
-            left: 13px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #94a3b8;
-            font-size: 13px;
-            pointer-events: none;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 10px 13px 10px 38px;
-            border: 1px solid #d1d5db;
-            border-radius: 10px;
-            font-size: 14px;
-            font-family: 'Inter', sans-serif;
-            color: #1e293b;
-            background: #ffffff;
-            transition: border-color 0.15s, box-shadow 0.15s;
-            outline: none;
-        }
-
-        .form-input:focus {
-            border-color: #f97316;
-            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
-        }
-
-        .form-input::placeholder { color: #9ca3af; }
-
-        .remember-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 20px;
-            margin-top: 4px;
-        }
-
-        .remember-row input[type="checkbox"] {
-            width: 15px;
-            height: 15px;
-            accent-color: #f97316;
-            cursor: pointer;
-        }
-
-        .remember-row label {
-            font-size: 13px;
-            color: #6b7280;
-            cursor: pointer;
-        }
-
-        .btn-login {
-            width: 100%;
-            padding: 11px;
-            background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
-            border: none;
-            border-radius: 10px;
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 600;
-            font-family: 'Inter', sans-serif;
-            cursor: pointer;
-            transition: opacity 0.15s, transform 0.1s;
-            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
-        }
-
-        .btn-login:hover { opacity: 0.92; transform: translateY(-1px); }
-        .btn-login:active { transform: translateY(0); opacity: 1; }
-
-        .alert {
-            padding: 11px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            margin-bottom: 16px;
-        }
-
-        .alert-danger {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #dc2626;
-        }
-
-        .alert-success {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            color: #16a34a;
-        }
-
-        .alert ul { margin: 0; padding-left: 16px; }
-
-        .login-footer {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 12px;
-            color: #94a3b8;
-        }
+        body.adm { display: grid; place-items: center; min-height: 100vh; padding: 20px;
+            background: radial-gradient(circle at 20% 10%, #fff3ec 0, transparent 40%), radial-gradient(circle at 90% 90%, #eff8ff 0, transparent 40%), var(--bg); }
+        .login { width: 100%; max-width: 400px; }
+        .login .brand { display: flex; align-items: center; gap: 12px; justify-content: center; margin-bottom: 22px; }
+        .login .brand .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; }
+        .login .brand b { display: block; font-size: 16px; } .login .brand small { color: var(--muted); }
+        .pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--muted); padding: 6px 8px; }
     </style>
 </head>
-<body>
-    <div class="login-wrapper">
-        <div class="login-brand">
-            <div class="login-brand-icon">
-                <i class="fas fa-university"></i>
+
+<body class="adm">
+    <div class="login">
+        <div class="brand">
+            <span class="logo">TS</span>
+            <span><b>Admin Panel</b><small>Magister Teknik Sipil UNMUL</small></span>
+        </div>
+
+        <div class="cardx">
+            <div class="cardx-b" style="padding:28px">
+                <h1 style="font-size:20px;font-weight:700;margin:0 0 4px">Masuk</h1>
+                <p class="text-muted mb-4" style="font-size:14px">Gunakan akun admin untuk mengelola konten website.</p>
+
+                @if(session('status'))
+                    <div class="badge-x ok mb-3" style="display:flex;padding:8px 12px;border-radius:8px"><i class="fas fa-check-circle"></i> {{ session('status') }}</div>
+                @endif
+
+                <form method="POST" action="{{ route('login.attempt') }}" id="loginForm">
+                    @csrf
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
+                            class="form-control @error('email') is-invalid @enderror" placeholder="admin@ft.unmul.ac.id">
+                        @error('email')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div style="position:relative">
+                            <input type="password" id="password" name="password" required autocomplete="current-password"
+                                class="form-control @error('password') is-invalid @enderror" style="padding-right:42px">
+                            <button type="button" class="pw-toggle" aria-label="Tampilkan password" onclick="var p=document.getElementById('password');p.type=p.type==='password'?'text':'password';this.firstElementChild.className=p.type==='password'?'fas fa-eye':'fas fa-eye-slash'"><i class="fas fa-eye"></i></button>
+                        </div>
+                        @error('password')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <label class="switch mb-0">
+                            <input type="checkbox" name="remember" value="1" @checked(old('remember'))>
+                            <span class="track"></span>
+                            <span class="txt">Ingat saya</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-brand btn-block" style="padding:10px"><i class="fas fa-sign-in-alt mr-1"></i> Masuk</button>
+                </form>
             </div>
-            <h1>Magister Teknik Sipil</h1>
-            <p>Universitas Mulawarman</p>
         </div>
-
-        <div class="login-card">
-            <h2>Masuk ke Admin Panel</h2>
-
-            @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
-
-            @if($errors->any())
-                <div class="alert alert-danger">
-                    <ul>
-                        @foreach($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            <form action="{{ route('admin.login.attempt') }}" method="post">
-                @csrf
-                <div class="form-group">
-                    <label class="form-label" for="email">Email</label>
-                    <div class="input-wrap">
-                        <span class="input-icon"><i class="fas fa-envelope"></i></span>
-                        <input class="form-input" type="email" name="email" id="email"
-                            placeholder="admin@example.com" value="{{ old('email') }}" required autofocus>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="password">Password</label>
-                    <div class="input-wrap">
-                        <span class="input-icon"><i class="fas fa-lock"></i></span>
-                        <input class="form-input" type="password" name="password" id="password"
-                            placeholder="••••••••" required>
-                    </div>
-                </div>
-                <div class="remember-row">
-                    <input type="checkbox" id="remember" name="remember" value="1">
-                    <label for="remember">Ingat saya</label>
-                </div>
-                <button type="submit" class="btn-login">Masuk</button>
-            </form>
-        </div>
-
-        <div class="login-footer">
-            @if(\App\Models\User::query()->exists())
-                Akun admin sudah tersedia.
-            @else
-                Pembuatan akun admin hanya bisa dilakukan oleh developer.
-            @endif
-        </div>
+        <p class="text-center mt-3" style="font-size:13px"><a href="{{ url('/') }}" class="text-muted"><i class="fas fa-arrow-left mr-1"></i> Kembali ke website</a></p>
     </div>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function () {
+            var b = this.querySelector('button[type=submit]'); b.disabled = true; b.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Memeriksa…';
+        });
+    </script>
 </body>
+
 </html>

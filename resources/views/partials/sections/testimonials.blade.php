@@ -22,7 +22,7 @@
                             </div>
                         </div>
                         <div class="img-holder">
-                            <img src="{{ asset('assets/images/testimonial/tes-v1-1.png') }}" alt="">
+                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/testimonial/tes-v1-1.png') }}" alt="">
                         </div>
                     </div>
                     <!--End Single Testimonial Style1-->
@@ -37,7 +37,7 @@
                             </div>
                         </div>
                         <div class="img-holder">
-                            <img src="{{ asset('assets/images/testimonial/tes-v1-1.png') }}" alt="">
+                            <img loading="lazy" decoding="async" src="{{ asset('assets/images/testimonial/tes-v1-1.png') }}" alt="">
                         </div>
                     </div>
                     <!--End Single Testimonial Style1-->

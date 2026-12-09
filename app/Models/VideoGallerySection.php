@@ -2,14 +2,12 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\ResolvesMediaUrl;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class VideoGallerySection extends Model
 {
-    use ResolvesMediaUrl;
-
     protected $fillable = [
         'slug',
         'title',
@@ -36,6 +34,9 @@ class VideoGallerySection extends Model
 
     public function getBackgroundImageUrlAttribute(): ?string
     {
-        return $this->resolveMediaUrl($this->background_image_path);
+        if (!$this->background_image_path)
+            return null;
+        $p = $this->background_image_path;
+        return Str::startsWith($p, ['http://', 'https://', '/']) ? $p : asset($p);
     }
 }

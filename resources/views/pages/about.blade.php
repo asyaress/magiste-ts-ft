@@ -85,27 +85,27 @@
                         <div class="img-box">
                             <div class="main_image">
                                 <div class="inner wow slideInRight" data-wow-delay="0ms" data-wow-duration="1500ms">
-                                    <img src="{{ asset('assets/images/about/about-style2-image-1.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('assets/images/about/about-style2-image-1.jpg') }}"
                                         alt="Kegiatan akademik Program Studi S2 Teknik Sipil">
                                 </div>
 
                                 <div class="image_2 wow slideInDown" data-wow-delay="400ms" data-wow-duration="1500ms">
-                                    <img src="{{ asset('assets/images/about/about-style2-image-2.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('assets/images/about/about-style2-image-2.jpg') }}"
                                         alt="Suasana perkuliahan">
                                 </div>
 
                                 <div class="image_3 wow slideInDown" data-wow-delay="200ms" data-wow-duration="1500ms">
-                                    <img src="{{ asset('assets/images/about/about-style2-image-3.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('assets/images/about/about-style2-image-3.jpg') }}"
                                         alt="Kegiatan laboratorium dan penelitian">
                                 </div>
 
                                 <div class="image_4 wow slideInUp" data-wow-delay="200ms" data-wow-duration="1500ms">
-                                    <img src="{{ asset('assets/images/about/about-style2-image-4.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('assets/images/about/about-style2-image-4.jpg') }}"
                                         alt="Kerja sama dan diskusi akademik">
                                 </div>
 
                                 <div class="image_5 wow slideInUp" data-wow-delay="400ms" data-wow-duration="1500ms">
-                                    <img src="{{ asset('assets/images/about/about-style2-image-5.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('assets/images/about/about-style2-image-5.jpg') }}"
                                         alt="Lingkungan kampus Universitas Mulawarman">
                                 </div>
                             </div>
@@ -271,7 +271,7 @@
                 {{-- Gambar pendukung --}}
                 <div class="col-xl-6">
                     <div class="features-style2-image-box">
-                        <img src="{{ asset('assets/images/resources/features-2.jpg') }}"
+                        <img loading="lazy" decoding="async" src="{{ asset('assets/images/resources/features-2.jpg') }}"
                             alt="Ilustrasi kegiatan akademik dan riset teknik sipil">
                     </div>
                 </div>
@@ -295,7 +295,7 @@
                         <div class="single-team-item">
                             <div class="img-holder">
                                 <div class="inner">
-                                    <img src="{{ asset('assets/images/team/team-v1-1.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('assets/images/team/team-v1-1.jpg') }}"
                                         alt="Foto Prof. Dr. Ir. H. Tamrin, S.T., M.T., IPU., ASEAN Eng., APEC Eng.">
                                 </div>
                                 <div class="overlay-icon">
@@ -323,7 +323,7 @@
                         <div class="single-team-item">
                             <div class="img-holder">
                                 <div class="inner">
-                                    <img src="{{ asset('assets/images/team/team-v1-2.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('assets/images/team/team-v1-2.jpg') }}"
                                         alt="Foto Dr. Ir. Hj. Mardewi Jamal, S.T., M.T., IPM.">
                                 </div>
                                 <div class="overlay-icon">
@@ -351,7 +351,7 @@
                         <div class="single-team-item">
                             <div class="img-holder">
                                 <div class="inner">
-                                    <img src="{{ asset('assets/images/team/team-v1-3.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('assets/images/team/team-v1-3.jpg') }}"
                                         alt="Foto Dr. Ir. Ery Budiman, S.T., M.T., IPM.">
                                 </div>
                                 <div class="overlay-icon">
@@ -379,7 +379,7 @@
                         <div class="single-team-item">
                             <div class="img-holder">
                                 <div class="inner">
-                                    <img src="{{ asset('assets/images/team/team-v1-4.jpg') }}"
+                                    <img loading="lazy" decoding="async" src="{{ asset('assets/images/team/team-v1-4.jpg') }}"
                                         alt="Foto Dr. Ir. Tiopan Henry Manto Gultom, S.T., M.T.">
                                 </div>
                                 <div class="overlay-icon">

@@ -1,145 +1,42 @@
-@extends('layout/main')
+@extends('layouts.admin')
+@section('title', 'Riset Tesis')
 
 @section('content')
-    <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-
-                {{-- Flash messages --}}
-                @if(session('success'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        {{ session('success') }}
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                    </div>
-                @endif
-
-                @if ($errors->any())
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <ul class="mb-0">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                    </div>
-                @endif
-
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h1 class="m-0">Data Topik Riset</h1>
-                    <button class="btn btn-primary" data-toggle="modal" data-target="#modalTambahTopic">
-                        + Tambah Topik
-                    </button>
-                </div>
-
-                @include('admin.research-topics._table', ['topics' => $topics])
-            </div>
+    <div class="page-head">
+        <div>
+            <h1>Topik Riset Tesis</h1>
+            <p>Bidang penelitian yang ditampilkan di halaman depan.</p>
+        </div>
+        <div class="actions">
+            <a href="{{ route('admin.research-topics.create') }}" class="btn btn-brand"><i class="fas fa-plus mr-1"></i> Tambah topik</a>
         </div>
     </div>
 
-    {{-- MODAL TAMBAH TOPIK --}}
-    <div class="modal fade" id="modalTambahTopic" tabindex="-1" role="dialog" aria-labelledby="modalTambahTopicLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <form action="{{ route('admin.research-topics.store') }}" method="POST" enctype="multipart/form-data"
-                class="modal-content">
-                @csrf
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalTambahTopicLabel">Tambah Topik Riset</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-
-                <div class="modal-body">
-                    <div class="row">
-                        {{-- Kolom kiri --}}
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Section</label>
-                                <select name="research_section_id" class="form-control" required>
-                                    <option value="" disabled selected>Pilih Section</option>
-                                    @foreach($sections as $sec)
-                                        <option value="{{ $sec->id }}" {{ old('research_section_id') == $sec->id ? 'selected' : '' }}>
-                                            {{ $sec->title }} ({{ $sec->slug }})
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Judul Topik</label>
-                                <input type="text" name="title" class="form-control"
-                                    placeholder="Mis. Struktur & Material Cerdas" value="{{ old('title') }}" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Slug (opsional)</label>
-                                <input type="text" name="slug" class="form-control"
-                                    placeholder="otomatis dari judul jika dikosongkan" value="{{ old('slug') }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Deskripsi</label>
-                                <textarea name="description" class="form-control" rows="4"
-                                    placeholder="Ringkasan topik">{{ old('description') }}</textarea>
-                            </div>
-
-                        </div>
-
-                        {{-- Kolom kanan --}}
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Gambar Utama</label>
-                                <input type="file" name="image" class="form-control-file" accept="image/*,.svg">
-                                <small class="text-muted d-block">jpg, jpeg, png, webp, svg • maks 5MB</small>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Alt Text Gambar</label>
-                                <input type="text" name="image_alt" class="form-control" placeholder="Alt text"
-                                    value="{{ old('image_alt') }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Gambar Gallery (opsional)</label>
-                                <input type="file" name="gallery_image" class="form-control-file" accept="image/*,.svg">
-                                <small class="text-muted d-block">jpg, jpeg, png, webp, svg • maks 5MB</small>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Urutan Tampil</label>
-                                <input type="number" name="sort_order" class="form-control"
-                                    value="{{ old('sort_order', 0) }}" min="0" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Status</label>
-                                <select name="is_active" class="form-control" required>
-                                    <option value="1" {{ old('is_active', '1') == '1' ? 'selected' : '' }}>Aktif</option>
-                                    <option value="0" {{ old('is_active') == '0' ? 'selected' : '' }}>Nonaktif</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-footer">
-                    <button class="btn btn-primary" type="submit">Simpan</button>
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Tutup</button>
-                </div>
-            </form>
+    <div class="cardx" data-table>
+        @include('admin.partials.table-toolbar', ['placeholder' => 'Cari topik…', 'sections' => $sections, 'reorder' => true])
+        <div class="table-responsive">
+            <table class="tbl">
+                <thead><tr><th style="width:40px"></th><th style="width:40px">#</th><th>Gambar</th><th>Topik</th><th>Status</th><th></th></tr></thead>
+                <tbody data-reorder-url="{{ route('admin.content.reorder', 'research') }}">
+                    @foreach($topics as $i => $t)
+                        <tr data-row data-id="{{ $t->id }}" data-section="{{ $t->research_section_id }}" data-status="{{ $t->is_active ? 1 : 0 }}" data-text="{{ $t->title }} {{ $t->description }}">
+                            <td><span class="drag-handle" title="Seret untuk mengurutkan"><i class="fas fa-grip-vertical"></i></span></td>
+                            <td class="text-muted" data-order>{{ $i + 1 }}</td>
+                            <td>@if($t->image_path)<img class="thumb" src="{{ $t->image_url }}" alt="" loading="lazy">@else<span class="thumb empty"><i class="fas fa-image"></i></span>@endif</td>
+                            <td style="max-width:460px">
+                                <div class="title">{{ $t->title }}</div>
+                                <div class="sub text-truncate">{{ \Illuminate\Support\Str::limit(strip_tags($t->description), 120) ?: '—' }}</div>
+                            </td>
+                            <td>@include('admin.partials.toggle', ['module' => 'research', 'id' => $t->id, 'active' => $t->is_active])</td>
+                            @include('admin.partials.row-actions', ['edit' => route('admin.research-topics.edit', $t), 'destroy' => route('admin.research-topics.destroy', $t), 'label' => $t->title])
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            @if($topics->isEmpty())
+                <div class="empty-state"><i class="fas fa-flask"></i><b>Belum ada topik riset</b><a href="{{ route('admin.research-topics.create') }}">Tambah topik</a></div>
+            @endif
+            <div class="empty-state" data-no-result style="display:none"><i class="fas fa-search"></i><b>Tidak ditemukan</b></div>
         </div>
     </div>
 @endsection
-
-@push('scripts')
-    <script>
-        // Auto close alert
-        setTimeout(function () { $(".alert").fadeOut("slow"); }, 3000);
-
-        // Auto-buka modal saat ada error validasi agar user lihat formnya
-        @if ($errors->any())
-            $('#modalTambahTopic').modal('show');
-        @endif
-    </script>
-@endpush

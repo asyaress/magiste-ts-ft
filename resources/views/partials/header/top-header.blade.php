@@ -4,29 +4,9 @@
         background: #ffffff;
         padding: 20px 0;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        position: relative;
-        z-index: 10;
-    }
-
-    /* Sticky nav should be hidden by default and shown only when JS adds .fixed-header */
-    .main-header .sticky-header {
-        position: fixed;
+        position: sticky;
         top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 1000;
-        background: #ffffff;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-100%);
-        transition: all 0.35s ease;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
-    .main-header.fixed-header .sticky-header {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
+        z-index: 999;
     }
 
     .header.header-style4 .outer-box {
@@ -294,21 +274,22 @@
                             <span class="flaticon-placeholder-1"></span>
                         </div>
                         <div class="text">
-                            <p>{{ $siteSettings['header_location_label'] ?? 'Lokasi Kampus' }}</p>
-                            <h4>{!! nl2br(e($siteSettings['header_location_text'] ?? "Gedung Fakultas Teknik, Jl. Sambaliung No.9\nKampus Gunung Kelua, Samarinda")) !!}</h4>
+                            <p>Lokasi Kampus</p>
+                            @php $k = $site['kontak']; @endphp
+                            <h4>
+                                @if($k['maps_url'])<a href="{{ $k['maps_url'] }}" target="_blank" rel="noopener" style="color:inherit">@endif
+                                {{ $k['address_line1'] }}@if($k['address_line2'])<br>{{ $k['address_line2'] }}@endif
+                                @if($k['maps_url'])</a>@endif
+                            </h4>
                         </div>
                     </div>
 
                     <!-- CTA Button -->
-                    @php
-                        $waNumber = preg_replace('/[^0-9]/', '', ($kontak_wa ?? ''));
-                        $waUrl = $waNumber ? 'https://wa.me/' . $waNumber : '#';
-                        $ctaUrl = $siteSettings['contact_link_url'] ?? $waUrl;
-                    @endphp
-                    <a href="{{ $ctaUrl }}"
-                        class="btn-hubungi-kami" target="_blank" rel="noopener noreferrer">
+                    @php $hubungi = \App\Models\SiteSetting::waLink($site['kontak']['whatsapp']) ?: ($site['kontak']['email'] ? 'mailto:' . $site['kontak']['email'] : '#kontak'); @endphp
+                    <a href="{{ $hubungi }}"
+                        class="btn-hubungi-kami" @if(str_starts_with($hubungi, 'http')) target="_blank" rel="noopener noreferrer" @endif>
                         <i class="flaticon-phone-call-1"></i>
-                        {{ $siteSettings['header_cta_text'] ?? 'Hubungi Kami' }}
+                        Hubungi Kami
                     </a>
                 </div>
             </div>

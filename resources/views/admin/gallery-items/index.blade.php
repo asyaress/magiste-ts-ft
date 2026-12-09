@@ -1,145 +1,123 @@
-@extends('layout/main')
+@extends('layouts.admin')
+@section('title', 'Galeri')
 
 @section('content')
-    <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-
-                {{-- Flash messages --}}
-                @if(session('success'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        {{ session('success') }}
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                    </div>
-                @endif
-
-                @if ($errors->any())
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <ul class="mb-0">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                    </div>
-                @endif
-
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h1 class="m-0">Data Galeri</h1>
-                    <button class="btn btn-primary" data-toggle="modal" data-target="#modalTambahGallery">
-                        + Tambah Item
-                    </button>
-                </div>
-
-                @include('admin.gallery-items._table', ['items' => $items])
-            </div>
+    <div class="page-head">
+        <div>
+            <h1>Galeri</h1>
+            <p>Foto fasilitas & kegiatan yang tampil di bagian Galeri halaman depan.</p>
+        </div>
+        <div class="actions">
+            <a href="#bulk" class="btn btn-soft" onclick="document.getElementById('bulk').open=true"><i class="fas fa-layer-group mr-1"></i> Upload banyak</a>
+            <a href="{{ route('admin.gallery-items.create') }}" class="btn btn-brand"><i class="fas fa-plus mr-1"></i> Tambah item</a>
         </div>
     </div>
 
-    {{-- MODAL TAMBAH --}}
-    <div class="modal fade" id="modalTambahGallery" tabindex="-1" role="dialog" aria-labelledby="modalTambahGalleryLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <form action="{{ route('admin.gallery-items.store') }}" method="POST" enctype="multipart/form-data"
-                class="modal-content">
-                @csrf
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalTambahGalleryLabel">Tambah Item Galeri</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-
-                <div class="modal-body">
-                    <div class="row">
-                        {{-- Kiri --}}
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Section</label>
-                                <select name="gallery_section_id" class="form-control" required>
-                                    <option value="" disabled selected>Pilih Section</option>
-                                    @foreach($sections as $sec)
-                                        <option value="{{ $sec->id }}" {{ old('gallery_section_id') == $sec->id ? 'selected' : '' }}>
-                                            {{ $sec->title }} ({{ $sec->slug }})
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Judul</label>
-                                <input type="text" name="title" class="form-control"
-                                    placeholder="Mis. Laboratorium Struktur & Bahan" value="{{ old('title') }}" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Slug (opsional)</label>
-                                <input type="text" name="slug" class="form-control"
-                                    placeholder="otomatis dari judul jika dikosongkan" value="{{ old('slug') }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Label Kategori</label>
-                                <input type="text" name="category_label" class="form-control"
-                                    placeholder="Laboratorium / Studio / ..." value="{{ old('category_label') }}">
-                            </div>
-
-                        </div>
-
-                        {{-- Kanan --}}
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Gambar Utama</label>
-                                <input type="file" name="image" class="form-control-file" accept="image/*,.svg" required>
-                                <small class="text-muted d-block">jpg, jpeg, png, webp, svg • maks 5MB</small>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Alt Text</label>
-                                <input type="text" name="image_alt" class="form-control"
-                                    placeholder="Alt untuk aksesibilitas" value="{{ old('image_alt') }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Overlay (pilih salah satu)</label>
-                                <input type="file" name="overlay_image" class="form-control-file mb-1"
-                                    accept="image/*,.svg">
-                                <input type="url" name="overlay_link_url" class="form-control"
-                                    placeholder="https://... (opsional jika tidak upload overlay)">
-                                <small class="text-muted">Kalau kosong, overlay akan pakai gambar utama.</small>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Urutan Tampil</label>
-                                <input type="number" name="sort_order" class="form-control"
-                                    value="{{ old('sort_order', 0) }}" min="0" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Status</label>
-                                <select name="is_active" class="form-control" required>
-                                    <option value="1" {{ old('is_active', '1') == '1' ? 'selected' : '' }}>Aktif</option>
-                                    <option value="0" {{ old('is_active') == '0' ? 'selected' : '' }}>Nonaktif</option>
-                                </select>
-                            </div>
-                        </div>
+    {{-- Upload banyak sekaligus --}}
+    <details class="cardx mb-4" id="bulk" style="padding:0">
+        <summary class="cardx-h" style="cursor:pointer;list-style:none">
+            <h2><i class="fas fa-layer-group mr-1" style="color:var(--brand)"></i> Upload banyak foto sekaligus</h2>
+            <p class="ml-2 hide-sm">Tiap foto otomatis menjadi satu item galeri — judul bisa diedit sebelum upload.</p>
+            <i class="fas fa-chevron-down ml-auto text-muted"></i>
+        </summary>
+        <form action="{{ route('admin.gallery-items.bulk') }}" method="POST" enctype="multipart/form-data" data-ajax>
+            @csrf
+            <div class="cardx-b">
+                <div class="row">
+                    <div class="col-md-4 form-group">
+                        <label>Section <span class="req">*</span></label>
+                        <select name="gallery_section_id" class="custom-select" required>
+                            @foreach($sections as $sec)<option value="{{ $sec->id }}">{{ $sec->title }}</option>@endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-4 form-group">
+                        <label>Label kategori (untuk semua)</label>
+                        <input type="text" name="category_label" class="form-control" placeholder="mis. Laboratorium" list="catList">
+                    </div>
+                    <div class="col-md-4">
+                        @include('admin.partials.status', ['name' => 'is_active', 'value' => true])
                     </div>
                 </div>
 
-                <div class="modal-footer">
-                    <button class="btn btn-primary" type="submit">Simpan</button>
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Tutup</button>
+                <div data-bulk data-bulk-titles data-preset="gallery-bulk" data-max="30">
+                    <input type="file" name="images[]" multiple hidden accept="image/jpeg,image/png,image/webp,image/gif">
+                    <div class="up-drop" tabindex="0" style="min-height:130px">
+                        <div class="up-empty">
+                            <div class="ico"><i class="fas fa-images"></i></div>
+                            <b>Tarik banyak foto ke sini, atau klik untuk memilih</b>
+                            <small>Maks 30 foto per upload · dioptimasi otomatis di browser sebelum dikirim</small>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center mt-3" style="gap:12px">
+                        <div class="d-flex align-items-center" style="gap:8px">
+                            <small class="text-muted">Lebar maks</small>
+                            <select class="custom-select custom-select-sm" data-set="maxWidth" style="width:auto">
+                                <option value="2560">2560 px</option><option value="1920">1920 px</option>
+                                <option value="1600">1600 px</option><option value="1200" selected>1200 px</option>
+                                <option value="800">800 px</option><option value="0">Asli</option>
+                            </select>
+                        </div>
+                        <div class="d-flex align-items-center" style="gap:8px">
+                            <small class="text-muted">Format</small>
+                            <select class="custom-select custom-select-sm" data-set="format" style="width:auto">
+                                <option value="webp" selected>WebP</option><option value="jpeg">JPG</option><option value="original">Asli</option>
+                            </select>
+                        </div>
+                        <div class="d-flex align-items-center" style="gap:8px">
+                            <small class="text-muted">Rasio</small>
+                            <select class="custom-select custom-select-sm" data-set="ratio" style="width:auto">
+                                <option value="free">Bebas</option><option value="4:3">4:3</option><option value="3:2">3:2</option>
+                                <option value="16:9">16:9</option><option value="1:1">1:1</option>
+                            </select>
+                        </div>
+                        <div class="d-flex align-items-center" style="gap:8px">
+                            <small class="text-muted">Kualitas <b data-out="quality">80</b>%</small>
+                            <input type="range" class="custom-range" min="40" max="100" value="80" data-set="quality" style="width:120px">
+                        </div>
+                        <span class="ml-auto text-muted" style="font-size:13px" data-bulk-summary></span>
+                    </div>
+                    <div class="bulk-list"></div>
                 </div>
-            </form>
+            </div>
+            <div class="cardx-f text-right">
+                <button class="btn btn-brand"><i class="fas fa-cloud-upload-alt mr-1"></i> Upload semua</button>
+            </div>
+        </form>
+    </details>
+    <datalist id="catList">@foreach($items->pluck('category_label')->filter()->unique() as $c)<option value="{{ $c }}">@endforeach</datalist>
+
+    <div class="cardx" data-table>
+        @include('admin.partials.table-toolbar', ['placeholder' => 'Cari judul atau kategori…', 'sections' => $sections, 'reorder' => true])
+        <div class="table-responsive">
+            <table class="tbl">
+                <thead>
+                    <tr><th style="width:40px"></th><th style="width:40px">#</th><th>Foto</th><th>Judul</th><th class="hide-sm">Kategori</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody data-reorder-url="{{ route('admin.content.reorder', 'gallery') }}">
+                    @foreach($items as $i => $it)
+                        <tr data-row data-id="{{ $it->id }}" data-section="{{ $it->gallery_section_id }}" data-status="{{ $it->is_active ? 1 : 0 }}" data-text="{{ $it->title }} {{ $it->category_label }} {{ $it->slug }}">
+                            <td><span class="drag-handle" title="Seret untuk mengurutkan"><i class="fas fa-grip-vertical"></i></span></td>
+                            <td class="text-muted" data-order>{{ $i + 1 }}</td>
+                            <td><img class="thumb" src="{{ $it->image_url }}" alt="" loading="lazy"></td>
+                            <td>
+                                <div class="title">{{ $it->title }}</div>
+                                <div class="sub">{{ optional($it->section)->title }} · /{{ $it->slug }}</div>
+                            </td>
+                            <td class="hide-sm">{!! $it->category_label ? '<span class="badge-x">' . e($it->category_label) . '</span>' : '<span class="text-muted">—</span>' !!}</td>
+                            <td>@include('admin.partials.toggle', ['module' => 'gallery', 'id' => $it->id, 'active' => $it->is_active])</td>
+                            @include('admin.partials.row-actions', ['edit' => route('admin.gallery-items.edit', $it), 'destroy' => route('admin.gallery-items.destroy', $it), 'label' => $it->title])
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            @if($items->isEmpty())
+                <div class="empty-state"><i class="fas fa-images"></i><b>Belum ada foto galeri</b>Mulai dengan <a href="{{ route('admin.gallery-items.create') }}">menambah item</a> atau upload banyak sekaligus.</div>
+            @endif
+            <div class="empty-state" data-no-result style="display:none"><i class="fas fa-search"></i><b>Tidak ditemukan</b>Coba kata kunci atau filter lain.</div>
         </div>
     </div>
 @endsection
 
 @push('scripts')
-    <script>
-        setTimeout(function () { $(".alert").fadeOut("slow"); }, 3000);
-        @if ($errors->any())
-            $('#modalTambahGallery').modal('show');
-        @endif
-    </script>
+    <script>if (location.hash === '#bulk') document.getElementById('bulk').open = true;</script>
 @endpush

@@ -3,7 +3,7 @@
     <div class="container">
         <div class="footer-bottom_content_box text-center">
             <div class="copyright-text">
-                <p>&copy; 2025 <a href="#">Teknik Sipil S2 Universitas Mulawarman</a> All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} <a href="{{ url('/') }}">{{ $site['footer']['copyright'] }}</a> All rights reserved.</p>
             </div>
         </div>
     </div>

@@ -1,161 +1,56 @@
-@extends('layout/main')
+@extends('layouts.admin')
+@section('title', 'Dosen')
 
 @section('content')
-    <div class="content-wrapper">
-        <div class="content-header">
-            <div class="container-fluid">
-
-                {{-- Flash messages --}}
-                @if(session('success'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        {{ session('success') }}
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                    </div>
-                @endif
-
-                @if ($errors->any())
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        <ul class="mb-0">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                        <button type="button" class="close" data-dismiss="alert">&times;</button>
-                    </div>
-                @endif
-
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h1 class="m-0">Data Pengajar</h1>
-                    <button class="btn btn-primary" data-toggle="modal" data-target="#modalTambahTeacher">
-                        + Tambah Pengajar
-                    </button>
-                </div>
-
-                @include('admin.teachers._table', ['teachers' => $teachers])
-            </div>
+    <div class="page-head">
+        <div>
+            <h1>Dosen Pengajar</h1>
+            <p>Profil dosen yang tampil di halaman depan dan halaman Tim.</p>
+        </div>
+        <div class="actions">
+            <a href="{{ route('admin.teachers.create') }}" class="btn btn-brand"><i class="fas fa-user-plus mr-1"></i> Tambah dosen</a>
         </div>
     </div>
 
-    {{-- MODAL TAMBAH --}}
-    <div class="modal fade" id="modalTambahTeacher" tabindex="-1" role="dialog" aria-labelledby="modalTambahTeacherLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg" role="document">
-            <form action="{{ route('admin.teachers.store') }}" method="POST" enctype="multipart/form-data"
-                class="modal-content">
-                @csrf
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalTambahTeacherLabel">Tambah Pengajar</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-
-                <div class="modal-body">
-                    <div class="row">
-                        {{-- Kolom kiri --}}
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Section</label>
-                                <select name="teacher_section_id" class="form-control" required>
-                                    <option value="" disabled selected>Pilih Section</option>
-                                    @foreach($sections as $sec)
-                                        <option value="{{ $sec->id }}" {{ old('teacher_section_id') == $sec->id ? 'selected' : '' }}>
-                                            {{ $sec->title }} ({{ $sec->slug }})
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Nama</label>
-                                <input type="text" name="name" class="form-control" placeholder="Nama lengkap"
-                                    value="{{ old('name') }}" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Slug (opsional)</label>
-                                <input type="text" name="slug" class="form-control"
-                                    placeholder="otomatis dari nama jika kosong" value="{{ old('slug') }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Tagline/Jabatan</label>
-                                <input type="text" name="tagline" class="form-control"
-                                    placeholder="Mis. Kaprodi — Struktur & Material" value="{{ old('tagline') }}">
-                            </div>
-                        </div>
-
-                        {{-- Kolom kanan --}}
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label>Foto</label>
-                                <input type="file" name="photo" class="form-control-file" accept="image/*,.svg">
-                                <small class="text-muted d-block">jpg, jpeg, png, webp, svg • maks 5MB</small>
-                            </div>
-
-                            <div class="form-group">
-                                <label>Alt Text Foto</label>
-                                <input type="text" name="photo_alt" class="form-control"
-                                    placeholder="Alt untuk aksesibilitas" value="{{ old('photo_alt') }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Profile URL</label>
-                                <input type="url" name="profile_url" class="form-control" placeholder="https://..."
-                                    value="{{ old('profile_url') }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>LinkedIn URL</label>
-                                <input type="url" name="linkedin_url" class="form-control"
-                                    placeholder="https://linkedin.com/in/..." value="{{ old('linkedin_url') }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Google Scholar URL</label>
-                                <input type="url" name="scholar_url" class="form-control"
-                                    placeholder="https://scholar.google.com/..." value="{{ old('scholar_url') }}">
-                            </div>
-
-                            <div class="form-group">
-                                <label>Website/Profil Web</label>
-                                <input type="url" name="website_url" class="form-control" placeholder="https://..."
-                                    value="{{ old('website_url') }}">
-                            </div>
-
-                            <div class="form-row">
-                                <div class="form-group col-md-6">
-                                    <label>Urutan Tampil</label>
-                                    <input type="number" name="sort_order" class="form-control"
-                                        value="{{ old('sort_order', 0) }}" min="0" required>
+    <div class="cardx" data-table>
+        @include('admin.partials.table-toolbar', ['placeholder' => 'Cari nama atau jabatan…', 'sections' => $sections, 'reorder' => true])
+        <div class="table-responsive">
+            <table class="tbl">
+                <thead><tr><th style="width:40px"></th><th style="width:40px">#</th><th>Dosen</th><th class="hide-sm">Tautan</th><th>Status</th><th></th></tr></thead>
+                <tbody data-reorder-url="{{ route('admin.content.reorder', 'teacher') }}">
+                    @foreach($teachers as $i => $t)
+                        <tr data-row data-id="{{ $t->id }}" data-section="{{ $t->teacher_section_id }}" data-status="{{ $t->is_active ? 1 : 0 }}" data-text="{{ $t->name }} {{ $t->tagline }}">
+                            <td><span class="drag-handle" title="Seret untuk mengurutkan"><i class="fas fa-grip-vertical"></i></span></td>
+                            <td class="text-muted" data-order>{{ $i + 1 }}</td>
+                            <td>
+                                <div class="d-flex align-items-center" style="gap:12px">
+                                    @if($t->photo_url)
+                                        <img class="thumb round" src="{{ $t->photo_url }}" alt="" loading="lazy">
+                                    @else
+                                        <span class="thumb round empty"><i class="fas fa-user"></i></span>
+                                    @endif
+                                    <div>
+                                        <div class="title">{{ $t->name }}</div>
+                                        <div class="sub">{{ $t->tagline ?: '—' }}</div>
+                                        @unless($t->photo_path)<span class="badge-x warn mt-1">Belum ada foto</span>@endunless
+                                    </div>
                                 </div>
-                                <div class="form-group col-md-6">
-                                    <label>Status</label>
-                                    <select name="is_active" class="form-control" required>
-                                        <option value="1" {{ old('is_active', '1') == '1' ? 'selected' : '' }}>Aktif</option>
-                                        <option value="0" {{ old('is_active') == '0' ? 'selected' : '' }}>Nonaktif</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-footer">
-                    <button class="btn btn-primary" type="submit">Simpan</button>
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Tutup</button>
-                </div>
-            </form>
+                            </td>
+                            <td class="hide-sm">
+                                @foreach(['profile_url' => 'fa-id-badge', 'scholar_url' => 'fa-graduation-cap', 'linkedin_url' => 'fa-linkedin-in', 'website_url' => 'fa-globe'] as $k => $ic)
+                                    @if($t->$k)<a href="{{ $t->$k }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm btn-icon" title="{{ $t->$k }}"><i class="{{ $k === 'linkedin_url' ? 'fab' : 'fas' }} {{ $ic }}"></i></a>@endif
+                                @endforeach
+                            </td>
+                            <td>@include('admin.partials.toggle', ['module' => 'teacher', 'id' => $t->id, 'active' => $t->is_active])</td>
+                            @include('admin.partials.row-actions', ['edit' => route('admin.teachers.edit', $t), 'destroy' => route('admin.teachers.destroy', $t), 'label' => $t->name])
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            @if($teachers->isEmpty())
+                <div class="empty-state"><i class="fas fa-chalkboard-teacher"></i><b>Belum ada dosen</b><a href="{{ route('admin.teachers.create') }}">Tambah dosen pertama</a></div>
+            @endif
+            <div class="empty-state" data-no-result style="display:none"><i class="fas fa-search"></i><b>Tidak ditemukan</b></div>
         </div>
     </div>
 @endsection
-
-@push('scripts')
-    <script>
-        setTimeout(function () { $(".alert").fadeOut("slow"); }, 3000);
-        @if ($errors->any())
-            $('#modalTambahTeacher').modal('show');
-        @endif
-    </script>
-@endpush

@@ -5,13 +5,8 @@
 
     <nav class="menu-box">
         <div class="nav-logo">
-            <a href="index.html">
-<img
-  src="{{ asset('assets/images/logots.jpg') }}"
-  alt="Logo S2 Teknik Sipil UNMUL"
-  title="S2 Teknik Sipil UNMUL"
-  style="width:85px;height:85px;object-fit:contain;"
-/>
+            <a href="{{ url('/') }}">
+                <img src="{{ asset('assets/images/logots.jpg') }}" alt="S2 Teknik Sipil UNMUL" style="height:56px;width:auto">
             </a>
         </div>
         <div class="menu-outer">
@@ -20,11 +15,11 @@
         <!--Social Links-->
         <div class="social-links">
             <ul class="clearfix">
-                <li><a href="#"><span class="fab fa fa-facebook-square"></span></a></li>
-                <li><a href="#"><span class="fab fa fa-twitter-square"></span></a></li>
-                <li><a href="#"><span class="fab fa fa-pinterest-square"></span></a></li>
-                <li><a href="#"><span class="fab fa fa-google-plus-square"></span></a></li>
-                <li><a href="#"><span class="fab fa fa-youtube-square"></span></a></li>
+                @foreach(['facebook' => 'facebook-square', 'twitter' => 'twitter-square', 'instagram' => 'instagram', 'youtube' => 'youtube-square', 'linkedin' => 'linkedin-square'] as $net => $ic)
+                    @if(!empty($site['sosial'][$net]))
+                        <li><a href="{{ $site['sosial'][$net] }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($net) }}"><span class="fa fa-{{ $ic }}"></span></a></li>
+                    @endif
+                @endforeach
             </ul>
         </div>
     </nav>
