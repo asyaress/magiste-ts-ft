@@ -6,10 +6,7 @@
 
     <section class="blog-style1-area pdt120 pdb120">
         <div class="container">
-            <div class="sec-title text-center">
-                <div class="sub-title"><p>Kabar terbaru Program Magister (S2) Teknik Sipil Universitas Mulawarman</p></div>
-                <h2>Berita &amp; Kegiatan</h2>
-            </div>
+            @include('partials.sec-head', ['kicker' => 'Berita', 'title' => 'Berita & Kegiatan', 'lead' => 'Kabar terbaru Program Magister (S2) Teknik Sipil Universitas Mulawarman'])
             <div class="row text-right-rtl">
                 @forelse($posts as $post)
                     <div class="col-xl-4 col-lg-4 col-md-6 mb-4">@include('partials.news-card', ['post' => $post])</div>

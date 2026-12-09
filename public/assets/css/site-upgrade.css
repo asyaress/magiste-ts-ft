@@ -32,7 +32,7 @@
 .info-strip__item { display: flex; align-items: center; gap: 14px; padding: 24px 22px; color: inherit; transition: background .2s; }
 .info-strip__item + .info-strip__item { border-left: 1px solid #f1f5f9; }
 a.info-strip__item:hover { background: #fff7f0; color: inherit; }
-.info-strip__icon { flex: 0 0 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; font-size: 20px; box-shadow: 0 6px 16px rgba(255, 107, 0, .25); }
+.info-strip__icon { flex: 0 0 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: #fff1e6; color: var(--brand); font-size: 20px; }
 .info-strip__text b { display: block; font-size: 19px; color: var(--ink); line-height: 1.2; }
 .info-strip__text small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 3px; }
 @media (max-width: 991px) {
@@ -48,18 +48,20 @@ a.info-strip__item:hover { background: #fff7f0; color: inherit; }
 }
 
 /* ---------- Capaian Tri Dharma ---------- */
-.capaian-area { padding: 100px 0; background: linear-gradient(180deg, #fff7f0 0%, #fff 100%); }
-.capaian-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 10px; }
+.capaian-area { padding: 100px 0; background: #fff; }
+.capaian-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: #e9ebef; border: 1px solid #e9ebef; border-radius: 14px; overflow: hidden; }
 .capaian-grid[data-n="5"] { grid-template-columns: repeat(5, 1fr); }
 .capaian-grid[data-n="4"] { grid-template-columns: repeat(4, 1fr); }
 .capaian-grid[data-n="3"] { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1199px) { .capaian-grid, .capaian-grid[data-n] { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 575px) { .capaian-grid, .capaian-grid[data-n] { grid-template-columns: repeat(2, 1fr); gap: 12px; } .capaian-tile { padding: 20px 12px; } .capaian-tile b { font-size: 30px; } }
-.capaian-tile { background: #fff; border: 1px solid #f1e6dc; border-radius: 16px; padding: 26px 18px; text-align: center; color: inherit; transition: transform .2s, box-shadow .2s, border-color .2s; }
-.capaian-tile:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(255, 107, 0, .14); border-color: #ffd2b0; color: inherit; }
-.capaian-ic { width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: #fff1e6; color: var(--brand); font-size: 22px; }
-.capaian-tile b { display: block; font-size: 38px; line-height: 1; color: var(--ink); font-weight: 800; }
-.capaian-tile span:last-child { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
+@media (max-width: 575px) { .capaian-grid, .capaian-grid[data-n] { grid-template-columns: repeat(2, 1fr); } .capaian-tile { padding: 24px 12px; } .capaian-tile b { font-size: 32px; } }
+.capaian-tile { position: relative; background: #fff; padding: 34px 18px 30px; text-align: center; color: inherit; transition: background .2s; }
+.capaian-tile::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 0; height: 3px; background: var(--brand); transform: translateX(-50%); transition: width .25s; }
+.capaian-tile:hover { background: #fafbfc; color: inherit; text-decoration: none; }
+.capaian-tile:hover::after { width: 48px; }
+.capaian-ic { display: block; margin: 0 auto 14px; color: var(--brand); font-size: 22px; line-height: 1; }
+.capaian-tile b { display: block; font-size: 40px; line-height: 1; color: var(--ink); font-weight: 800; letter-spacing: -.02em; }
+.capaian-tile span:last-child { display: block; margin-top: 10px; color: var(--muted); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; line-height: 1.5; }
 
 /* ---------- Ajakan mendaftar ---------- */
 .cta-daftar { padding: 0 0 90px; }
@@ -89,12 +91,12 @@ a.info-strip__item:hover { background: #fff7f0; color: inherit; }
 @media (max-width: 575px) { .wa-float span { display: none; } .wa-float { padding: 13px; } }
 
 /* ---------- Kartu dosen: tautan profil selalu terlihat ---------- */
-.dosen-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.dosen-links a { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #fff1e6; color: #c2410c; }
-.dosen-links a:hover { background: var(--brand); color: #fff; }
+.dosen-links { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.dosen-links a { width: 36px; height: 36px; border-radius: 50%; display: inline-grid; place-items: center; border: 1px solid #e3e6eb; background: #fff; color: #4b5563; font-size: 15px; transition: background .2s, color .2s, border-color .2s; }
+.dosen-links a:hover, .dosen-links a:focus-visible { background: var(--brand); border-color: var(--brand); color: #fff; }
 
 /* ---------- Umum ---------- */
-.sec-title .sub-title p { max-width: 720px; margin: 0 auto; }
+.sec-head .sec-lead { max-width: 680px; margin: 14px auto 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
 .btn-one, .cta-btn, .pub-btn { cursor: pointer; }
 :focus-visible { outline: 3px solid rgba(255, 107, 0, .45); outline-offset: 2px; }
 .footer-logo img { max-width: 140px; height: auto; border-radius: 10px; }

@@ -1,14 +1,7 @@
 <!--Start Research & Thesis Area-->
 <section class="project-style3-area" id="{{ $section->slug }}">
     <div class="container">
-        <div class="sec-title text-center">
-            @if($section->subtitle)
-                <div class="sub-title">
-                    <p>{{ $section->subtitle }}</p>
-                </div>
-            @endif
-            <h2>{{ $section->title }}</h2>
-        </div>
+        @include('partials.sec-head', ['kicker' => 'Riset Tesis', 'title' => $section->title, 'lead' => $section->subtitle])
 
         <div class="row">
             @forelse($section->topics as $topic)

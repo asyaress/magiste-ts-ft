@@ -1,14 +1,7 @@
 <!--Start Gallery Area-->
 <section class="gallery-area" id="{{ $section->slug }}">
     <div class="container">
-        <div class="sec-title text-center">
-            @if($section->subtitle)
-                <div class="sub-title">
-                    <p>{{ $section->subtitle }}</p>
-                </div>
-            @endif
-            <h2>{{ $section->title }}</h2>
-        </div>
+        @include('partials.sec-head', ['kicker' => 'Galeri', 'title' => $section->title, 'lead' => $section->subtitle])
 
         <div class="row masonary-layout">
             @forelse($section->items as $item)

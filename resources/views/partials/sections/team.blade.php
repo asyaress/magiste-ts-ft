@@ -1,14 +1,7 @@
 <!--Start Team Style1 Area-->
 <section class="team-style1-area" id="{{ $section->slug }}">
     <div class="container">
-        <div class="sec-title text-center">
-            @if($section->subtitle)
-                <div class="sub-title">
-                    <p>{{ $section->subtitle }}</p>
-                </div>
-            @endif
-            <h2>{{ $section->title }}</h2>
-        </div>
+        @include('partials.sec-head', ['kicker' => 'Dosen Pengajar', 'title' => $section->title, 'lead' => $section->subtitle])
 
         <div class="row text-right-rtl">
             @forelse($section->teachers as $t)
@@ -50,12 +43,7 @@
                             @if($t->tagline)
                                 <p>{{ $t->tagline }}</p>
                             @endif
-                            @if($t->profile_url || $t->scholar_url)
-                                <div class="dosen-links">
-                                    @if($t->profile_url)<a href="{{ $t->profile_url }}" target="_blank" rel="noopener">{{ str_contains($t->profile_url, 'sinta') ? 'SINTA' : 'Profil' }}</a>@endif
-                                    @if($t->scholar_url)<a href="{{ $t->scholar_url }}" target="_blank" rel="noopener">Google Scholar</a>@endif
-                                </div>
-                            @endif
+                            @include('partials.dosen-links', ['t' => $t])
                         </div>
                     </div>
                 </div>

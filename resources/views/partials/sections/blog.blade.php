@@ -1,14 +1,7 @@
 <!--Start Blog Style1 Area-->
 <section class="blog-style1-area" id="{{ $section->slug }}">
     <div class="container">
-        <div class="sec-title text-center">
-            @if(!empty($section->subtitle))
-                <div class="sub-title">
-                    <p>{{ $section->subtitle }}</p>
-                </div>
-            @endif
-            <h2>{{ $section->title }}</h2>
-        </div>
+        @include('partials.sec-head', ['kicker' => 'Berita', 'title' => $section->title, 'lead' => $section->subtitle])
 
         <div class="row text-right-rtl">
             @forelse($section->posts->take(3) as $post)
