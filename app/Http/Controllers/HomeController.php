@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\GallerySection;
+use App\Models\GalleryItem;
 use App\Models\BlogSection;
 use App\Models\Faq;
 use App\Models\HeroSlide;
@@ -31,11 +32,11 @@ class HomeController extends Controller
                 ->first();
         });
 
+        // Galeri beranda: judul dari section "galeri", foto dari SEMUA section galeri yang aktif.
         $gallerySection = Cache::remember('gallery:section:galeri', 3600, function () {
-            return GallerySection::with('items')
-                ->active()
-                ->where('slug', 'galeri')
-                ->first();
+            $section = GallerySection::active()->where('slug', 'galeri')->first()
+                ?? GallerySection::active()->orderBy('sort_order')->first();
+            return $section?->setRelation('items', GalleryItem::visible()->limit(6)->get());
         });
 
         $teacherSection = Cache::remember('teacher:section:dosen-pengajar', 3600, function () {

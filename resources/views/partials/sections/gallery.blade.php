@@ -3,9 +3,21 @@
     <div class="container">
         @include('partials.sec-head', ['kicker' => 'Galeri', 'title' => $section->title, 'lead' => $section->subtitle])
 
-        <div class="row masonary-layout">
+        @php
+            $galleryCats = $section->items->filter(fn ($i) => $i->category_label)->unique('filter_key')->pluck('category_label', 'filter_key');
+        @endphp
+        @if(!empty($listing) && $galleryCats->count() > 1)
+            <ul class="post-filter gallery-filter" aria-label="Filter kategori galeri">
+                <li class="active" data-filter="*"><button type="button" class="filter-text">Semua</button></li>
+                @foreach($galleryCats as $key => $label)
+                    <li data-filter=".{{ $key }}"><button type="button" class="filter-text">{{ $label }}</button></li>
+                @endforeach
+            </ul>
+        @endif
+
+        <div class="row masonary-layout filter-layout">
             @forelse($section->items as $item)
-                <div class="{{ $item->col_classes }}">
+                <div class="{{ $item->col_classes }} {{ $item->filter_key }}">
                     <div class="single-gallery-item">
                         <div class="img-holder">
                             <img loading="lazy" decoding="async" src="{{ $item->image_url }}" alt="{{ $item->image_alt ?? $item->title }}">

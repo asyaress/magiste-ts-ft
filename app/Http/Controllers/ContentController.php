@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
 use App\Models\GallerySection;
+use App\Models\GalleryItem;
 use App\Models\ResearchSection;
 
 /** Halaman daftar: Berita, Galeri, Riset (tombol "Lihat semua" di beranda). */
@@ -28,7 +29,9 @@ class ContentController extends Controller
 
     public function galeri()
     {
-        $section = GallerySection::with('items')->active()->where('slug', 'galeri')->first();
+        $section = GallerySection::active()->where('slug', 'galeri')->first()
+            ?? GallerySection::active()->orderBy('sort_order')->first();
+        $section?->setRelation('items', GalleryItem::visible()->get());
         return view('pages.galeri', compact('section'));
     }
 

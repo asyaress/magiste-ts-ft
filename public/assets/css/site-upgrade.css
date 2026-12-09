@@ -95,6 +95,11 @@ a.info-strip__item:hover { background: #fff7f0; color: inherit; }
 .dosen-links a { width: 36px; height: 36px; border-radius: 50%; display: inline-grid; place-items: center; border: 1px solid #e3e6eb; background: #fff; color: #4b5563; font-size: 15px; transition: background .2s, color .2s, border-color .2s; }
 .dosen-links a:hover, .dosen-links a:focus-visible { background: var(--brand); border-color: var(--brand); color: #fff; }
 
+/* ---------- Filter galeri ---------- */
+.gallery-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -24px 0 40px; padding: 0; list-style: none; }
+.gallery-filter .filter-text { border: 1px solid #e3e6eb; background: #fff; color: var(--ink-2); font-size: 14px; font-weight: 600; padding: 8px 18px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.gallery-filter li.active .filter-text, .gallery-filter .filter-text:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+
 /* ---------- Umum ---------- */
 .sec-head .sec-lead { max-width: 680px; margin: 14px auto 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
 .btn-one, .cta-btn, .pub-btn { cursor: pointer; }
