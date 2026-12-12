@@ -51,7 +51,7 @@
                     <div class="cardx-h"><h2>Poster</h2><p class="ml-2">opsional</p></div>
                     <div class="cardx-b">
                         <x-admin.upload name="image" label="Poster pengumuman" :current="$item->image_path" preset="popup"
-                            :max-width="1400" :quality="85" recommend="Poster tegak/landscape, lebar ±1080–1400 px, teks tetap terbaca" />
+                            :max-width="1600" :quality="85" recommend="Ukuran bebas: tegak, landscape, atau persegi — popup menyesuaikan bentuk gambar. Lebar ideal 1080–1600 px" />
                         <div class="form-group mt-3">
                             <label for="image_alt">Deskripsi poster (untuk pembaca layar)</label>
                             <input type="text" id="image_alt" name="image_alt" class="form-control" maxlength="255" value="{{ old('image_alt', $item->image_alt) }}" placeholder="opsional — kosong = pakai judul">
